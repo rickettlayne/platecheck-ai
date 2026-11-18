@@ -22,3 +22,10 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.log
+
+# Local project data and model artifacts
+data/
+models/
+results/
+review/
+docs/recipe-and-standards.json

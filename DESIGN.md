@@ -1,0 +1,93 @@
+# PlateCheck AI: Egg-Bite Appearance and Portion Verification
+
+**Project Specification / AI Context Anchor**  
+**Version:** 1.1 | **Updated:** November 18, 2026
+
+This portable design reference is adapted from the November 9 specification and the design chat “Develop plating vision presentation.” The original chat and source files remain unchanged. Read this document before starting development on either computer. It is a design baseline, not evidence of an implemented or validated system.
+
+## 1. Project Overview & Context
+
+**The Problem:** Inconsistent portions and visible presentation defects can increase food costs and reduce meal consistency. Kitchen staff need a quick way to compare a finished item with a defined appearance and weight standard.
+
+**The Solution:** Build a local proof of concept that classifies an egg bite's visible appearance using deep learning, independently checks its measured food weight, and displays PASS or REVIEW with reasons. This continues my Kitchens + Kocktails special-topic concept and may support a demonstration to restaurant leadership; it is not a deployed restaurant system.
+
+**Target Audience/User:** Initially, the student developer and instructor; subsequently, restaurant staff and leadership evaluating the concept. A user uploads or captures a photo, confirms a food-focused crop, enters a tared scale reading in grams, and selects **Check Egg Bite**.
+
+**Current Status:** The earlier design workspace recorded a review of 29 photographs. Those photographs and their inventory are not included in this repository. The owner plans to clean up, label, and resend the full image collection. Reconcile that new collection before training rather than assuming the earlier inventory is current. This repository currently contains setup and design documentation only; no application or trained appearance model is included. Serving standards, weight limits, physical sample/batch identities, and final labels remain pending.
+
+## 2. The Technology Stack
+
+**Core Language and Environment:** Python 3.11 in a dedicated `.venv`; VS Code with Codex assistance; Git for version control. Record the exact Python patch version during setup.
+
+**Frameworks & Libraries — Selected Baseline:**
+
+| Component | Version | Purpose |
+|---|---|---|
+| PyTorch / torchvision | 2.8.0 / 0.23.0 | Transfer learning and image transformations |
+| Streamlit | 1.50.0 | Browser interface, image upload, camera snapshots |
+| NumPy / pandas | 2.2.6 / 2.3.3 | Numerical processing and CSV records |
+| Pillow | 11.3.0 | Image decoding, orientation, cropping |
+| scikit-learn / Matplotlib | 1.7.2 / 3.10.7 | Evaluation metrics and figures |
+| pytest | 8.4.2 | Input, decision-rule, and data-split checks |
+
+These are historical proposed pins from the November 9 specification, not an installed/tested environment or a claim about current releases. Confirm installation on the project computer, place direct pins in `requirements.txt`, and save resolved dependencies in `requirements-lock.txt`. Document necessary version changes here. The [torchvision compatibility table](https://github.com/pytorch/vision#installation) pairs PyTorch 2.8 with torchvision 0.23 and supports Python 3.11; [Streamlit 1.50.0](https://pypi.org/project/streamlit/1.50.0/) also supports this Python version.
+
+**Model:** ImageNet-pretrained ResNet-18 (`IMAGENET1K_V1`), with a frozen feature extractor and a new two-class head: `acceptable` or `appearance_review`. Train the head with cross-entropy; derive scores with softmax. This follows [PyTorch's transfer-learning approach](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html). Weight checking is ordinary software logic, not a learned fusion model.
+
+**Hardware/Deployment:** Run locally on the student's Mac, initially on CPU. Use phone photographs or an available webcam, the existing digital scale, and manual weight entry. Internet is needed for initial package/model downloads; trained inference should run locally afterward.
+
+## 3. Core Features & MVP (Minimum Viable Product)
+
+**Phase 1 (The MVP):**
+
+1. Confirm appearance standards, including whether shredded and melted cheese are both acceptable. Label examples with the owner; gather independent acceptable and visibly defective samples under comparable lighting. Dark sausage spots alone must not imply burning.
+2. Record sample/batch IDs and partition data by cooking batch where possible, always keeping the same physical sample together. Reserve validation and final test groups before augmentation; if independent groups are insufficient, collect more data before claiming generalization.
+3. Orient images correctly, use a user-confirmed square food crop excluding the scale display, resize to 224 × 224 RGB, and apply the pretrained model's normalization consistently. Apply modest rotation/brightness augmentation only during training.
+4. Train and save the classifier, class mapping, preprocessing settings, and model version. Select the operating score threshold on validation data and freeze it before final testing. Scores are not guaranteed correctness probabilities.
+5. Build the upload/camera-snapshot workflow and manual net-weight entry. PASS requires an acceptable prediction above the configured threshold and `min_g <= food_g <= max_g`; otherwise show REVIEW with reasons. Missing required configuration or model produces NOT READY, never PASS.
+6. Save results locally. Report held-out accuracy, per-class precision/recall/F1, confusion matrix, class/sample counts, and comparison with a majority-class baseline. Evaluate weight rules separately. Record a demonstration using new samples and disclose errors and small-test-set limitations.
+
+**Completion Criteria:** The trained model runs end to end; weight boundaries and missing-input cases pass checks; test groups do not overlap training; results can be exported; and setup/inference can be reproduced from the documented environment. No accuracy result is claimed before evaluation.
+
+**Phase 2 (Enhancements):** Only after the MVP is tested and committed to Git: improve camera capture, optionally fine-tune upper model layers, expand food categories, and investigate automatic scale integration if the hardware supports it. Each model change requires validation and a fresh untouched test set if prior test results influenced development.
+
+**Out of Scope (Anti-Goals):** Continuous video inference, automatic scale-display reading, POS integration, learned multimodal fusion, supply-chain forecasting, cloud hosting, authentication, and production restaurant deployment. Do not infer hidden ingredients, recipe quantities, allergens, internal doneness, nutrition, taste, or food safety from photographs.
+
+## 4. Data Architecture & State Management
+
+**Inputs:** Original JPEG/PNG photos or webcam snapshots; owner-provided appearance labels; a user-confirmed crop containing one egg bite; finite positive net food weight in grams; and versioned acceptance settings. Empty/multi-item scenes require recapture; automatic presence detection is outside the MVP. Convert unsupported phone formats before import. Confirm the empty dish was tared; do not treat unverified display readings as net food weights.
+
+**Outputs:** Appearance label/score, weight status, PASS/REVIEW/NOT READY decision and reasons, local prediction records, saved model artifacts, and evaluation figures/metrics.
+
+**Storage and Schemas:** Use local CSV/JSON files; no database server. Preserve original images in `data/raw/egg_bites/`; store derived crops separately in `data/processed/`. When the newly labeled collection arrives, reconcile it with any available earlier inventory; do not overwrite or invent missing records. The paths below describe planned files and do not imply they already exist here.
+
+| Structure | Required fields |
+|---|---|
+| `data/metadata/photos.csv` | `filename`, `sha256`, `sample_id`, `batch_id`, `appearance_label`, `measured_food_g`, `split`, `notes`; retain existing image metadata |
+| `data/metadata/crops.json` | Image hash → normalized `left`, `top`, `width`, `height`; coordinates in [0,1], contained within image |
+| `docs/recipe-and-standards.json` | Owner-provided recipe reference if needed; target/minimum/maximum grams; acceptable appearance; tare confirmation; settings version; score threshold |
+| `models/` checkpoint + metadata | State dictionary, class mapping, preprocessing, threshold, seed, data-manifest hash, environment and model versions |
+| `results/predictions.csv` | `run_id`, `timestamp`, `image_sha256`, `model_version`, `settings_version`, crop, appearance label/score, net grams, weight status, decision, reasons |
+
+**State Rules:** Unknown labels/standards remain null or blank; never fabricate them. Keep the model cached and pending form inputs in Streamlit session state. Changing the image, crop, weight, settings, or model invalidates the displayed result. Persist one complete record per explicit check; keep predictions separate from owner-confirmed labels. Save only the camera image associated with a submitted check.
+
+## 5. AI System Rules & Aesthetics (The "Vibe")
+
+**Code Style:** Read this specification before generating code. Use readable PEP 8 Python, type hints, and function docstrings. Separate `app.py` from `src/` modules for data preparation, training, inference, evaluation, and decision rules. Keep thresholds in configuration; use relative project paths. Set random seeds and record splits. Add dependencies or scope only with a documented reason. Preserve original photos and read-only project sources; exclude raw photos, model binaries, and generated results from Git by default.
+
+**Error Handling:** Validate image decoding, crop bounds, units, finite positive weights, ordered weight limits, and model/configuration compatibility. Display actionable messages and log timestamped details locally. A failed inference must never reuse an old result or create a successful prediction record. Separate operational errors from an appearance or weight REVIEW. An absent model must display **Model not trained**; never substitute simulated predictions.
+
+**UI/UX Aesthetics:** Continue the established clean Kitchens + Kocktails presentation theme: charcoal background, warm gold accents, readable ivory text, generous spacing, and restrained typography. Place the image beside clearly labeled appearance and weight results; provide one prominent action button. Pair green PASS and red REVIEW with text and reasons; use neutral NOT READY and an uncertainty explanation when appropriate. Keep technical training details on a separate evaluation view. Identify the application as a student proof of concept and avoid claims of restaurant endorsement.
+
+**Pending Owner Decisions:** Confirm acceptable serving appearance, including cheese state; target/minimum/maximum food weight and tare procedure; physical sample/batch grouping; and the final project deadline. Until confirmed, leave affected settings unset and block decisions that depend on them. Additional photos extend the inventory without silently changing acceptance standards.
+
+## Laptop handoff — November 18, 2026
+
+- Project name: **PlateCheck AI**. Earlier material may call it **Smart Plate**.
+- Private repository: https://github.com/rickettlayne/platecheck-ai
+- The next data step is the owner’s cleaned and labeled image collection. Do not assume photos attached to an earlier chat are present on the laptop.
+- First development milestone: review the supplied labels and standards, then build the upload/camera and manual-weight workflow. If the model is unavailable, show NOT READY / Model not trained.
+- No training, accuracy, acceptance threshold, or operational restaurant integration has been established. Proposed technology choices require environment validation before use.
+- The broader concept is order-aware meal verification using a camera and scale, including substitutions, portion consistency, and eventual cost/supply planning. Those extensions remain outside the egg-bite MVP.
+- Before working on another computer, pull the latest commit. Read README.md and this document, inspect actual files, and continue from their recorded state. Commit and push intentional changes before switching computers.
+- This document carries design context across computers; it does not synchronize the original chat transcripts or image attachments.
