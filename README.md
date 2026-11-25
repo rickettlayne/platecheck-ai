@@ -1,6 +1,72 @@
 # PlateCheck AI
 
-Computer vision for consistent meals and portions. Application development has not started.
+Computer vision for consistent meals and portions. The first local prototype supports
+photo upload/preview, manual net-weight entry, tare confirmation, and weight checks.
+Appearance training is not implemented: overall results remain **NOT READY**.
+
+## Run the prototype
+
+From this project folder in the VS Code terminal:
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m streamlit run app.py
+```
+
+Open the local URL printed in the terminal (normally http://localhost:8501).
+Leave the terminal running; press Control+C to stop the app. On this Mac the
+environment is already created, so only the final command is needed to restart it.
+
+Upload a JPEG/PNG, enter net grams, confirm the empty dish was tared, and select
+**Check Egg Bite**. The owner-confirmed target is **60 g**, with an inclusive
+**55–70 g** range in `config/weight-standards.json`. Photos and results
+are not saved. Changing an input clears the previous result.
+
+### Read weight from a photo (Mac)
+
+Select **Read weight from photo**, choose a detected number, explicitly select
+the scale's unit (g, oz, or kg), then select **Confirm and use this reading**.
+Check decimals and units against the original photo. OCR reads visible text;
+it does not estimate food weight. If no clear reading is found, enter the weight
+manually or select **Skip weight**. Skipping never counts as a passing portion.
+Changing photos clears the weight and tare confirmation.
+
+The reader uses Apple's local Vision framework. On another Mac with Xcode
+Command Line Tools installed, build it once from the project folder:
+
+```bash
+mkdir -p build
+swiftc scripts/read_text.swift -o build/read_text
+```
+
+The reader is already built on this Mac. Other platforms retain manual entry and
+skip support. OCR is experimental and has not been evaluated on the user's photo
+collection; small, reflective, handwritten, or segmented digits may not read well.
+
+The reader now tries a blue-lit seven-segment display reader before ordinary OCR.
+It was tested against original `egg_002.jpg` (51 g) and `egg_007.jpg` (73 g),
+including upload, detection, and confirmation in the app. It does not infer units
+or divide readings by ten. Historical CSV weights were corrected by multiplying
+the original recorded weights by ten on November 24, 2026, as directed by the owner.
+Missing weights remain missing. This is an experimental
+reader for this display style, not validated support for every scale.
+
+The current local photo manifest is imported from the owner's `photos_v2.csv`.
+Its already-corrected gram values are preserved numerically and displayed as
+whole numbers. The latest confirmed range is 55–70 g inclusive, with a 60 g target.
+
+To run the private-photo regression tests without committing photos:
+
+```bash
+PLATECHECK_TEST_PHOTOS=/path/to/egg_bite_pics .venv/bin/python -m unittest discover -s tests -v
+```
+
+Run the automated checks with:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
 
 ## Start here
 

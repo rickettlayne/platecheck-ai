@@ -1,0 +1,7 @@
+{
+  "version": "owner-confirmed-2026-11-24-v2",
+  "confirmed": true,
+  "target_g": 60,
+  "min_g": 55,
+  "max_g": 70
+}

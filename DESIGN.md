@@ -7,6 +7,37 @@ This portable design reference is adapted from the November 9 specification and 
 
 ## 1. Project Overview & Context
 
+**Confirmed weight correction — November 24, 2026:** The owner confirmed target
+60 g, minimum 55 g, maximum 70 g (inclusive). Active weight settings are now
+confirmed. Historical recorded weights were a factor of ten too small: 5.1 and
+7.3 represent 51 and 73 g. The local CSV and corrected workbook use whole grams;
+missing weights stay missing. Original appearance labels and notes are preserved.
+This supersedes earlier pending/demo weight standards, but appearance standards
+and model training remain incomplete.
+
+The latest owner update raises the maximum to 70 g and supplies `photos_v2.csv`
+as the authoritative manifest. Import these weights directly, without multiplying
+again. Version: `owner-confirmed-2026-11-24-v2`. The 55 g and 70 g endpoints pass
+the weight check; skipping weight is still unassessed.
+
+**Scope update — November 24, 2026:** At the owner's request, the prototype now
+offers local Mac Vision OCR for visible scale readings, with explicit number/unit
+confirmation, manual entry fallback, and a skip-weight option. This supersedes
+the original exclusion of scale-display reading for this experimental feature.
+Skipping weight reports SKIPPED, never a passing portion. Photo changes clear
+previous weight/tare state. OCR is not validated on the owner's photo collection.
+
+**Implementation update — November 24, 2026:** The local Streamlit prototype now
+implements JPEG/PNG preview, net-weight input, tare confirmation, and demo weight
+checks. Overall results remain NOT READY because no appearance model is trained.
+Demo limits are in `config/weight-standards.json` and are not owner-confirmed.
+Cropping, camera capture, training, evaluation, and saved results remain future work.
+The environment uses Python 3.11.14, Streamlit 1.50.0, and Pillow 11.3.0;
+`requirements-lock.txt` records the installed dependencies. Only the UI packages
+are installed for this milestone (NumPy 2.4.6 is a resolved transitive dependency,
+not the earlier training baseline). Training dependencies need separate validation.
+Historical status descriptions below describe the original design baseline.
+
 **The Problem:** Inconsistent portions and visible presentation defects can increase food costs and reduce meal consistency. Kitchen staff need a quick way to compare a finished item with a defined appearance and weight standard.
 
 **The Solution:** Build a local proof of concept that classifies an egg bite's visible appearance using deep learning, independently checks its measured food weight, and displays PASS or REVIEW with reasons. This continues my Kitchens + Kocktails special-topic concept and may support a demonstration to restaurant leadership; it is not a deployed restaurant system.
