@@ -88,9 +88,17 @@ Labels must be `acceptable` or `appearance_review`; blank labels are left out, n
 Optional crops go in `data/metadata/crops.json` (image sha256 → normalized box).
 These folders are git-ignored, so photos never reach GitHub.
 
+To import the owner's folder (photos + `photos_v2.csv`) with the reviewed crops in
+`config/photo-crops.json`:
+
+```bash
+.venv/bin/python scripts/import_photos.py ~/Dropbox/PlateCheckAI
+```
+
 ```bash
 .venv/bin/python -m src.train      # splits by batch, trains, picks the threshold on validation
 .venv/bin/python -m src.evaluate   # one run on the untouched test split
+.venv/bin/python -m src.crossval   # supplementary 5-fold grouped estimate for tiny datasets
 ```
 
 Training settings live in `config/model-settings.json`. The split is written to

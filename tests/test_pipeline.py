@@ -164,6 +164,14 @@ class TrainingSmokeTests(unittest.TestCase):
             self.assertTrue((self.root / "eval" / name).is_file())
         self.assertIn("majority_baseline", self.metrics)
 
+    def test_crossval_pools_every_photo(self):
+        from src.crossval import crossval
+        settings = {**load_model_settings(), "epochs": 1}
+        result = crossval(self.photos, self.root / "photos.csv", self.root / "none.json", folds=3,
+                          out=self.root / "cv.json", settings=settings, pretrained=False)
+        self.assertEqual(len(result["out_of_fold"]), 40)
+        self.assertTrue((self.root / "cv.json").is_file())
+
     def test_app_uses_trained_model(self):
         from streamlit.testing.v1 import AppTest
         from test_app import APP, photo_file
