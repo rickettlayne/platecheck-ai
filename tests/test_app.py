@@ -1,5 +1,11 @@
 """Exercise the prototype's input handling and honest readiness state."""
 
+import os
+import tempfile
+
+# Keep test checks out of the real results folder.
+os.environ.setdefault("PLATECHECK_RESULTS_DIR", tempfile.mkdtemp(prefix="platecheck-results-"))
+
 from io import BytesIO
 from pathlib import Path
 import unittest

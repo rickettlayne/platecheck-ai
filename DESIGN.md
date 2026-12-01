@@ -7,6 +7,18 @@ This portable design reference is adapted from the November 9 specification and 
 
 ## 1. Project Overview & Context
 
+**Implementation update — December 1, 2026:** Added the appearance pipeline:
+batch-grouped splits that also join shared samples and identical images
+(`src/dataset.py`), frozen ResNet-18 training with class-weighted cross-entropy and
+a validation-chosen threshold (ties go to the stricter value; `src/train.py`),
+held-out evaluation with per-class metrics, confusion matrix and majority baseline
+(`src/evaluate.py`), the PASS/REVIEW/NOT READY rule (`src/decision.py`), local
+result records (`src/records.py`), a square crop step, camera snapshots, and an
+Evaluation page. Training packages are in `requirements-train.txt` so the app still
+runs without PyTorch. A skipped weight gives REVIEW, never PASS. No model has been
+trained on real photos yet; no accuracy is claimed. The "Current Status" paragraph
+below is historical.
+
 **Confirmed weight correction — November 24, 2026:** The owner confirmed target
 60 g, minimum 55 g, maximum 70 g (inclusive). Active weight settings are now
 confirmed. Historical recorded weights were a factor of ten too small: 5.1 and

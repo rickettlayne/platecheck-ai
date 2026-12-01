@@ -2,7 +2,8 @@
 
 Computer vision for consistent meals and portions. The first local prototype supports
 photo upload/preview, manual net-weight entry, tare confirmation, and weight checks.
-Appearance training is not implemented: overall results remain **NOT READY**.
+The appearance training, evaluation and PASS/REVIEW pipeline is implemented; results
+stay **NOT READY** until a model is trained on the owner's labeled photos.
 
 ## Run the prototype
 
@@ -18,10 +19,12 @@ Open the local URL printed in the terminal (normally http://localhost:8501).
 Leave the terminal running; press Control+C to stop the app. On this Mac the
 environment is already created, so only the final command is needed to restart it.
 
-Upload a JPEG/PNG, enter net grams, confirm the empty dish was tared, and select
-**Check Egg Bite**. The owner-confirmed target is **60 g**, with an inclusive
-**55–70 g** range in `config/weight-standards.json`. Photos and results
-are not saved. Changing an input clears the previous result.
+Upload a JPEG/PNG (or take a camera photo), confirm the square crop around one
+egg bite, enter net grams, confirm the empty dish was tared, and select
+**Check Egg Bite**. Without a trained model the overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
+**55–70 g** range in `config/weight-standards.json`. Each submitted check is saved
+to `results/predictions.csv` (uploaded photos are not copied; a camera photo is saved
+only with its check). Changing an input clears the previous result.
 
 ### Read weight from a photo (Mac)
 
@@ -67,6 +70,36 @@ Run the automated checks with:
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+## Train and evaluate the appearance model
+
+Install the training packages once (PyTorch 2.8.0, torchvision 0.23.0, scikit-learn,
+Matplotlib), then record the resolved versions:
+
+```bash
+.venv/bin/python -m pip install -r requirements-train.txt
+.venv/bin/python -m pip freeze > requirements-train-lock.txt
+```
+
+Put the original photos in `data/raw/egg_bites/` and the labeled manifest in
+`data/metadata/photos.csv` (columns: `filename`, `sha256`, `sample_id`, `batch_id`,
+`appearance_label`, `measured_food_g`, `split`, `notes`; extra columns are kept).
+Labels must be `acceptable` or `appearance_review`; blank labels are left out, never guessed.
+Optional crops go in `data/metadata/crops.json` (image sha256 → normalized box).
+These folders are git-ignored, so photos never reach GitHub.
+
+```bash
+.venv/bin/python -m src.train      # splits by batch, trains, picks the threshold on validation
+.venv/bin/python -m src.evaluate   # one run on the untouched test split
+```
+
+Training settings live in `config/model-settings.json`. The split is written to
+`data/metadata/photos_split.csv`; the model and its metadata to `models/`; test
+metrics, the confusion matrix and per-photo predictions to `results/evaluation/`.
+The first run downloads the ImageNet ResNet-18 weights, so it needs internet once.
+Restart the app afterwards: it then shows **PASS** or **REVIEW** with reasons,
+saves every check to `results/predictions.csv`, and the **Evaluation** page shows
+the test metrics and lets you export saved checks.
 
 ## Start here
 

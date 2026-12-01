@@ -1,4 +1,10 @@
 """Weight parsing, explicit skipping, OCR confirmation, and photo invalidation."""
+
+import os
+import tempfile
+
+# Keep test checks out of the real results folder.
+os.environ.setdefault("PLATECHECK_RESULTS_DIR", tempfile.mkdtemp(prefix="platecheck-results-"))
 import unittest
 from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
@@ -16,7 +22,7 @@ class PhotoWeightTests(unittest.TestCase):
     def test_skip_needs_no_weight_or_tare(self):
         with patch("streamlit.file_uploader", return_value=photo_file()):
             app = AppTest.from_file(str(APP)).run()
-            app.radio[0].set_value("Skip weight").run()
+            app.radio(key="weight_mode").set_value("Skip weight").run()
             app.button(key="check").click().run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)

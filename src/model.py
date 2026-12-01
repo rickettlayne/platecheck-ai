@@ -1,0 +1,103 @@
+"""ResNet-18 appearance classifier: preprocessing, checkpoints, and prediction."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import torch
+from PIL import Image
+from torch import nn
+from torchvision import models, transforms
+
+from src.dataset import ROOT, apply_crop
+
+MODEL_DIR = ROOT / "models"
+WEIGHTS_FILE = "appearance.pt"
+METADATA_FILE = "appearance.json"
+
+
+def build_model(num_classes: int = 2, pretrained: bool = True) -> nn.Module:
+    """ImageNet ResNet-18 with a frozen feature extractor and a new trainable head."""
+    weights = models.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None
+    model = models.resnet18(weights=weights)
+    for parameter in model.parameters():
+        parameter.requires_grad = False
+    model.fc = nn.Linear(model.fc.in_features, num_classes)
+    return model
+
+
+def eval_transform(settings: dict) -> transforms.Compose:
+    """Resize the confirmed crop and apply the pretrained model's normalization."""
+    size = settings["image_size"]
+    return transforms.Compose([
+        transforms.Resize((size, size)),
+        transforms.ToTensor(),
+        transforms.Normalize(settings["normalize_mean"], settings["normalize_std"]),
+    ])
+
+
+def train_transform(settings: dict) -> transforms.Compose:
+    """Training-only modest rotation and brightness changes, then evaluation steps."""
+    return transforms.Compose([
+        transforms.RandomRotation(settings["augment_rotation_degrees"]),
+        transforms.ColorJitter(brightness=settings["augment_brightness"]),
+        eval_transform(settings),
+    ])
+
+
+def save_checkpoint(model: nn.Module, metadata: dict, directory: Path = MODEL_DIR) -> None:
+    """Save the head's state dictionary and the metadata needed to reproduce predictions."""
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), directory / WEIGHTS_FILE)
+    (directory / METADATA_FILE).write_text(json.dumps(metadata, indent=2))
+
+
+@dataclass
+class Prediction:
+    """One appearance prediction; score is the softmax value for `label`."""
+    label: str
+    score: float
+    acceptable_score: float
+
+
+class AppearanceModel:
+    """A loaded checkpoint plus its frozen preprocessing and threshold."""
+
+    def __init__(self, directory: Path = MODEL_DIR):
+        directory = Path(directory)
+        weights, meta_path = directory / WEIGHTS_FILE, directory / METADATA_FILE
+        if not weights.is_file() or not meta_path.is_file():
+            raise FileNotFoundError("Model not trained")
+        self.metadata = json.loads(meta_path.read_text())
+        for key in ("classes", "positive_class", "threshold", "preprocessing", "model_version"):
+            if key not in self.metadata:
+                raise ValueError(f"Model metadata is missing '{key}'. Retrain the model.")
+        threshold = self.metadata["threshold"]
+        if not isinstance(threshold, (int, float)) or not 0 <= threshold <= 1:
+            raise ValueError("Model threshold must be between 0 and 1. Retrain the model.")
+        self.classes = self.metadata["classes"]
+        self.positive_index = self.classes.index(self.metadata["positive_class"])
+        self.threshold = float(threshold)
+        self.version = self.metadata["model_version"]
+        self.model = build_model(len(self.classes), pretrained=False)
+        self.model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))
+        self.model.eval()
+        self.transform = eval_transform(self.metadata["preprocessing"])
+
+    @torch.no_grad()
+    def acceptable_scores(self, images: list[Image.Image]) -> list[float]:
+        """Softmax scores for the acceptable class, for already-cropped RGB images."""
+        batch = torch.stack([self.transform(image.convert("RGB")) for image in images])
+        probabilities = torch.softmax(self.model(batch), dim=1)
+        return probabilities[:, self.positive_index].tolist()
+
+    def predict(self, image: Image.Image, crop: dict | None = None) -> Prediction:
+        """Classify one photo after applying the confirmed crop."""
+        score = self.acceptable_scores([apply_crop(image, crop)])[0]
+        other = self.classes[1 - self.positive_index]
+        if score >= self.threshold:
+            return Prediction(self.metadata["positive_class"], score, score)
+        return Prediction(other, 1 - score, score)

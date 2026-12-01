@@ -1,4 +1,10 @@
 """Opt-in regression tests using the owner's private original photos."""
+
+import os
+import tempfile
+
+# Keep test checks out of the real results folder.
+os.environ.setdefault("PLATECHECK_RESULTS_DIR", tempfile.mkdtemp(prefix="platecheck-results-"))
 from io import BytesIO
 import os
 from pathlib import Path
