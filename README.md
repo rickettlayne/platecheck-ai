@@ -71,6 +71,39 @@ Run the automated checks with:
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
+## Run the demo (home or in class)
+
+On the Mac that trained the model (the project is in `~/Desktop/DL - Project/platecheck-ai`):
+
+```bash
+cd ~/Desktop/"DL - Project"/platecheck-ai
+.venv/bin/python -m streamlit run app.py
+```
+
+The browser opens http://localhost:8501 (open it yourself if not). No internet is
+needed once the model is trained. Press Control+C in Terminal to stop.
+
+Demo flow: upload a photo from `data/raw/egg_bites/`, drag **Crop size** down to
+about 0.3 and center the egg bite, enter the measured grams, tick the tare box,
+then **Check Egg Bite**. The **Evaluation** page (left sidebar) shows the test
+metrics and saved checks.
+
+Honest demo photos come from the held-out test set (the model never trained on them):
+
+| Photo | Label | Grams | What it shows |
+|---|---|---|---|
+| egg_039.jpg | acceptable | 73 | Appearance passes, but REVIEW for overweight: two independent checks |
+| egg_050.jpg | review (no cheese) | 64 | Weight is fine, appearance sends it to REVIEW |
+| egg_053.jpg | review (no cheese) | 50 | Both checks fail: no cheese and underweight |
+| egg_013.jpg | acceptable | 82 | A known miss: the model is cautious and flags a good one |
+
+For a clean **PASS**, weigh a fresh egg bite (55–70 g, cheese at least ~30% melted)
+and photograph it live.
+
+Presenting from a different computer: clone the repo, follow the install steps
+below, and copy the trained `models/` folder (and `results/` for the Evaluation
+page) from this Mac, because trained models are not stored in GitHub.
+
 ## Train and evaluate the appearance model
 
 Install the training packages once (PyTorch 2.8.0, torchvision 0.23.0, scikit-learn,
