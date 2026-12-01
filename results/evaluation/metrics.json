@@ -1,0 +1,47 @@
+{
+  "model_version": "resnet18-head-20261201-031554-d1d65828",
+  "split": "test",
+  "threshold": 0.3,
+  "test_images": 10,
+  "test_groups": 10,
+  "class_counts": {
+    "acceptable": 4,
+    "appearance_review": 6
+  },
+  "accuracy": 0.7,
+  "per_class": {
+    "acceptable": {
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1": 0.7272727272727273,
+      "support": 4
+    },
+    "appearance_review": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "support": 6
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "acceptable",
+      "appearance_review"
+    ],
+    "rows_true_cols_predicted": [
+      [
+        4,
+        0
+      ],
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  "majority_baseline": {
+    "always_predicts": "appearance_review",
+    "accuracy": 0.6
+  },
+  "note": "Small test sets give unstable estimates; scores are not calibrated probabilities."
+}
