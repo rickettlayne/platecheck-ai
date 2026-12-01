@@ -13,7 +13,10 @@ melted is acceptable. Missing cheese, or cheese less than about 30% melted, is
 on this scale read in tens of grams without a meaningful decimal (4.7 means 47 g,
 confirmed by the owner). Twelve owner-supplied photos of egg bites without cheese
 (egg_042–egg_053) were added as `appearance_review`; the combined manifest is
-`config/photos_v3.csv`.
+`config/photos_v3.csv`. With the owner's approval, photos 001, 010, 012, 014, 020,
+023–026, 030–033, 035 and 036 were relabeled `appearance_review` (mostly unmelted
+shredded cheese) and 019 `acceptable` (melted cheese); each change is noted in the
+manifest. Result: 22 acceptable, 31 review.
 
 **Implementation update — December 1, 2026:** Added the appearance pipeline:
 batch-grouped splits that also join shared samples and identical images

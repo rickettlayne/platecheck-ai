@@ -89,7 +89,7 @@ Optional crops go in `data/metadata/crops.json` (image sha256 → normalized box
 These folders are git-ignored, so photos never reach GitHub.
 
 To import the owner's photos (folders or .zip files) using the reviewed manifest
-`config/photos_v3.csv` (53 photos; photos are matched by hash, so camera filenames
+`config/photos_v3.csv` (53 photos: 22 acceptable, 31 review after the Dec 1 cheese relabel; photos are matched by hash, so camera filenames
 are fine) and the reviewed crops in `config/photo-crops.json`:
 
 ```bash
