@@ -181,3 +181,8 @@ The original design discussion remains in its existing chat. This repository car
 Repository: https://github.com/rickettlayne/platecheck-ai
 
 To verify the design reached another computer, open DESIGN.md and check for **Laptop handoff — November 18, 2026**.
+
+## Presentation and study guide
+
+- Study guide: [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md)
+- Deck source and speaker notes: [docs/presentation/](docs/presentation/)

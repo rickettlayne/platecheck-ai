@@ -1,0 +1,58 @@
+/* Kitchens + Kocktails look: near-black, glowing gold, serif headings. Two fonts:
+   Playfair Display (headings, numbers) and Inter (text). */
+:root {
+  --charcoal: #121313;
+  --panel: #1C1D1F;
+  --gold: #D4AE62;
+  --gold-deep: #B8914A;
+  --ivory: #EDE6D6;
+  --ivory-soft: #B9B2A4;
+  --line: rgba(212,174,98,.45);
+  --review: #E5534B;
+  --pass: #3FB37F;
+}
+body { font-family: 'Inter', Arial, sans-serif; }
+section { padding: 128px; color: var(--ivory); display: flex; flex-direction: column; gap: 40px;
+  background: radial-gradient(1400px 800px at 88% -12%, rgba(212,174,98,.14), transparent 60%),
+              radial-gradient(900px 600px at -10% 110%, rgba(212,174,98,.06), transparent 60%), var(--charcoal); }
+section.light { background: radial-gradient(1400px 800px at 12% -12%, rgba(212,174,98,.12), transparent 60%), #161718; }
+section.accent { background: radial-gradient(1200px 900px at 50% 50%, rgba(212,174,98,.16), transparent 70%), #0E0F0F;
+  box-shadow: inset 0 0 0 2px var(--line); }
+section::after { content: ""; position: absolute; left: 128px; right: 128px; bottom: 72px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent); }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--gold); font-variant-numeric: lining-nums; }
+h1 { font-size: 112px; font-weight: 600; line-height: 1.04; text-shadow: 0 0 40px rgba(212,174,98,.25); }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.12; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.18; }
+p { font-size: 30px; line-height: 1.4; }
+.eyebrow { font-size: 22px; font-weight: 600; letter-spacing: 6px; color: var(--gold); }
+.muted { color: var(--ivory-soft); }
+.small { font-size: 24px; line-height: 1.4; }
+.row { display: flex; gap: 40px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.card { background: linear-gradient(180deg, #202123, #18191A); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 0 28px rgba(212,174,98,.10); padding: 40px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.card .num { font-variant-numeric: lining-nums; font-family: 'Playfair Display', Georgia, serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--gold); }
+.card .label { font-size: 24px; line-height: 1.35; color: var(--ivory-soft); }
+.tag { font-size: 24px; font-weight: 600; padding: 8px 20px; border-radius: 999px; align-self: flex-start; }
+.tag.ok { background: rgba(63,179,127,.16); color: #BFEBD5; border: 1px solid rgba(63,179,127,.5); }
+.tag.rev { background: rgba(229,83,75,.14); color: #F6D3C9; border: 1px solid rgba(229,83,75,.5); }
+.photo { width: 300px; height: 300px; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+.code { font-family: 'Courier New', monospace; font-size: 26px; line-height: 1.5; background: #0B0C0C; color: var(--ivory);
+  border: 1px solid var(--line); border-radius: 16px; padding: 32px 36px; }
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--ivory-soft); }
+.flow { display: flex; align-items: center; gap: 20px; }
+.step { background: linear-gradient(180deg, #202123, #18191A); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 0 22px rgba(212,174,98,.08); padding: 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.step .k { font-size: 22px; font-weight: 600; letter-spacing: 2px; color: var(--gold); }
+.step .v { font-size: 26px; line-height: 1.35; }
+.arrow { width: 44px; height: 22px; background: var(--gold); }
+.pair { display: flex; flex-direction: column; gap: 12px; }
+.pair h3 { font-size: 36px; }
+table { border-collapse: collapse; }
+th { color: var(--gold); font-weight: 600; text-align: left; border-bottom: 1px solid var(--line); padding: 14px 12px; }
+td { color: var(--ivory); border-bottom: 1px solid rgba(212,174,98,.15); padding: 14px 12px; }
+img { border-radius: 16px; }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }

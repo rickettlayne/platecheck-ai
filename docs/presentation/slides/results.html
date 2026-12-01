@@ -1,0 +1,21 @@
+<section id="results">
+<p class="eyebrow">RESULTS · HELD-OUT TEST SET</p>
+<h2>Every good egg bite passes; some defects slip through</h2>
+<div class="row" style="gap:64px; align-items:flex-start;">
+<div class="col" style="width:720px; gap:20px;">
+<table style="font-size:30px; width:720px;">
+<tr><th style="width:40%;">10 test photos</th><th style="width:30%; text-align:center;">Predicted OK</th><th style="width:30%; text-align:center;">Predicted review</th></tr>
+<tr><td>True acceptable (4)</td><td style="text-align:center;">4</td><td style="text-align:center;">0</td></tr>
+<tr><td>True review (6)</td><td style="text-align:center;">3</td><td style="text-align:center;">3</td></tr>
+</table>
+<p class="muted small">At the owner’s 0.30 pass mark (the model chose 0.38: 80%, 4 of 6 caught)</p>
+</div>
+<div class="col grow" style="gap:20px;">
+<div class="card rise" style="--i:0; flex:none; flex-direction:row; align-items:center; gap:32px; padding:28px 36px;"><p class="num" style="width:240px; font-size:80px;">70%</p><p class="label">Test accuracy, vs 60% for always saying “review”</p></div>
+<div class="card rise" style="--i:1; flex:none; flex-direction:row; align-items:center; gap:32px; padding:28px 36px;"><p class="num" style="width:240px; font-size:80px;">4 / 4</p><p class="label">Good egg bites passed (first model: 1 of 4)</p></div>
+<div class="card rise" style="--i:2; flex:none; flex-direction:row; align-items:center; gap:32px; padding:28px 36px;"><p class="num" style="width:240px; font-size:80px;">3 / 6</p><p class="label">Defects caught (first model: 6 of 6)</p></div>
+</div>
+</div>
+<p class="muted small">Ten photos is very few: one photo moves accuracy by 10 points. Same 10 test photos as the first model.</p>
+<aside>On the ten test photos, which the model never saw during training or threshold tuning, accuracy is 70 percent at the pass mark the owner chose, against 60 for always saying review. My first model also scored 70 but was far too cautious: it passed only one of the four good egg bites, because it was trained on tight crops and the app was showing it the whole photo. Now the app finds the egg bite automatically and the model trains on that same crop, so all four good egg bites pass. The model picked a pass mark of 0.38, which caught four of six defects for 80 percent. After testing, the owner lowered it to 0.30 so good egg bites aren’t held up; that lets a third borderline defect through. That is a business trade-off, and the setting is one line in a config file. With only ten test photos, each one is worth ten points, so I treat this as a signal, not a final number.</aside>
+</section>
