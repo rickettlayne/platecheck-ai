@@ -17,38 +17,17 @@ import sys
 from pathlib import Path
 
 import torch
-from torch import nn
-from torch.utils.data import DataLoader
 
 from src.dataset import (ROOT, group_keys, labeled_rows, load_crops, load_model_settings,
                          read_manifest)
-from src.model import build_model, eval_transform, train_transform
-from src.train import PhotoDataset, set_seed
+from src.model import eval_transform
+from src.train import PhotoDataset, fit_head, set_seed
 
 
-def fit_head(rows, photo_dir, crops, settings, pretrained) -> nn.Module:
-    """Train one frozen-backbone head exactly as src.train does."""
-    classes = settings["classes"]
-    model = build_model(len(classes), pretrained=pretrained)
-    model.eval()
-    data = PhotoDataset(rows, photo_dir, crops, classes, train_transform(settings))
-    loader = DataLoader(data, batch_size=settings["batch_size"], shuffle=True,
-                        generator=torch.Generator().manual_seed(settings["seed"]))
-    counts = torch.bincount(torch.tensor(data.targets), minlength=len(classes)).float()
-    loss_fn = nn.CrossEntropyLoss(weight=counts.sum() / (len(classes) * counts.clamp(min=1)))
-    optimizer = torch.optim.Adam(model.fc.parameters(), lr=settings["learning_rate"])
-    for _ in range(settings["epochs"]):
-        for inputs, targets in loader:
-            optimizer.zero_grad()
-            loss_fn(model(inputs), targets).backward()
-            optimizer.step()
-    return model
-
-
-def crossval(photo_dir: Path, manifest: Path, crops_path: Path, folds: int = 5,
+def crossval(photo_dir: Path, manifest: Path, crops_path: Path | None = None, folds: int = 5,
              out: Path = ROOT / "results/evaluation/crossval.json", settings: dict | None = None,
-             pretrained: bool = True) -> dict:
-    """Pooled out-of-fold scores, recall per class at 0.5, and ROC AUC."""
+             pretrained: bool = True, threshold: float | None = None) -> dict:
+    """Pooled out-of-fold scores, recall per class at 0.5 (and the model's threshold), ROC AUC."""
     from sklearn.metrics import confusion_matrix, roc_auc_score
     from sklearn.model_selection import StratifiedGroupKFold
 
@@ -87,6 +66,15 @@ def crossval(photo_dir: Path, manifest: Path, crops_path: Path, folds: int = 5,
         "pretrained_weights": "IMAGENET1K_V1" if pretrained else None,
         "note": "Supplementary estimate; the held-out test split remains the reported result.",
     }
+    if threshold is not None:
+        passed = [s >= threshold for s in scores]
+        result["at_model_threshold"] = {
+            "threshold": threshold,
+            "acceptable_passed": sum(p for p, t in zip(passed, truth) if t),
+            "acceptable_total": sum(truth),
+            "review_caught": sum(not p for p, t in zip(passed, truth) if not t),
+            "review_total": len(truth) - sum(truth),
+        }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2))
     return result
@@ -96,14 +84,17 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--photos", type=Path, default=ROOT / "data/raw/egg_bites")
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/metadata/photos.csv")
-    parser.add_argument("--crops", type=Path, default=ROOT / "data/metadata/crops.json")
+    parser.add_argument("--crops", type=Path, default=None)
     parser.add_argument("--folds", type=int, default=5)
     args = parser.parse_args(argv)
     try:
-        result = crossval(args.photos, args.manifest, args.crops, args.folds)
+        meta = ROOT / "models/appearance.json"
+        threshold = json.loads(meta.read_text())["threshold"] if meta.is_file() else None
+        result = crossval(args.photos, args.manifest, args.crops, args.folds, threshold=threshold)
     except (OSError, ValueError) as exc:
         sys.exit(f"Cross-validation stopped: {exc}")
-    print(json.dumps({k: result[k] for k in ("folds", "roc_auc_acceptable", "at_threshold_0_5")},
+    print(json.dumps({k: result[k] for k in ("folds", "roc_auc_acceptable", "at_threshold_0_5")}
+                     | {k: result[k] for k in ("at_model_threshold",) if k in result},
                      indent=2))
 
 

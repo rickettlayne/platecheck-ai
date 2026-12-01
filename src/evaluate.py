@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from src.dataset import ROOT, apply_crop, load_crops, read_manifest
+from src.dataset import ROOT, load_crops, model_crop, read_manifest
 from src.model import MODEL_DIR, AppearanceModel
 from src.train import SPLIT_MANIFEST, open_photo
 
@@ -21,7 +21,7 @@ EVAL_DIR = ROOT / "results/evaluation"
 
 
 def evaluate(photo_dir: Path, split_manifest: Path = SPLIT_MANIFEST,
-             crops_path: Path = ROOT / "data/metadata/crops.json",
+             crops_path: Path | None = None,
              model_dir: Path = MODEL_DIR, out_dir: Path = EVAL_DIR, split: str = "test") -> dict:
     """Score one split with the frozen threshold and compare with a majority baseline."""
     from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support
@@ -36,7 +36,7 @@ def evaluate(photo_dir: Path, split_manifest: Path = SPLIT_MANIFEST,
     train_ids = {r["sha256"] for r in train}
     if any(r["sha256"] in train_ids for r in test):
         raise ValueError("A test image also appears in training.")
-    images = [apply_crop(open_photo(Path(photo_dir) / r["filename"]), crops.get(r["sha256"]))
+    images = [model_crop(open_photo(Path(photo_dir) / r["filename"]), crops.get(r["sha256"]))
               for r in test]
     scores = model.acceptable_scores(images)
     positive, classes = model.metadata["positive_class"], model.classes

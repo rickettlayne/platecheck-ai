@@ -11,7 +11,7 @@ from PIL import Image
 from torch import nn
 from torchvision import models, transforms
 
-from src.dataset import ROOT, apply_crop
+from src.dataset import ROOT, model_crop
 
 MODEL_DIR = ROOT / "models"
 WEIGHTS_FILE = "appearance.pt"
@@ -95,8 +95,8 @@ class AppearanceModel:
         return probabilities[:, self.positive_index].tolist()
 
     def predict(self, image: Image.Image, crop: dict | None = None) -> Prediction:
-        """Classify one photo after applying the confirmed crop."""
-        score = self.acceptable_scores([apply_crop(image, crop)])[0]
+        """Classify one photo; without a crop, the egg bite is found automatically."""
+        score = self.acceptable_scores([model_crop(image, crop)])[0]
         other = self.classes[1 - self.positive_index]
         if score >= self.threshold:
             return Prediction(self.metadata["positive_class"], score, score)

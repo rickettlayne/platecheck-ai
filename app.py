@@ -6,6 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.autocrop import find_egg_bite
 from src.dataset import apply_crop, square_crop
 from src.decision import NOT_READY, PASS, decide
 from src.images import decode_photo
@@ -64,7 +65,7 @@ st.set_page_config(page_title="PlateCheck AI", page_icon="🍽️", layout="wide
 sidebar()
 st.caption("PLATECHECK AI  /  STUDENT PROOF OF CONCEPT")
 st.title("A more consistent plate.")
-st.write("Add a photo and a measured portion weight to check your egg bite.")
+st.write("Snap the egg bite on the scale. PlateCheck finds the egg bite, reads the weight and checks both.")
 
 try:
     standards = load_standards()
@@ -91,7 +92,7 @@ with photo_column:
     new_photo = st.session_state.get("image_id") != image_id
     if new_photo:
         for key in ("weight", "candidates", "ocr_message", "tared",
-                    "crop_size", "crop_x", "crop_y", "scale_weight"):
+                    "crop_size", "crop_x", "crop_y", "manual_crop", "scale_weight"):
             st.session_state.pop(key, None)
         st.session_state.image_id = image_id
     photo = crop = None
@@ -104,15 +105,20 @@ with photo_column:
         # Read the scale in the same snapshot, so the weight usually fills itself in.
         read_scale(uploaded.getvalue())
     if photo is not None:
-        st.markdown("**Confirm the crop** — one egg bite, without the scale display.")
-        c1, c2, c3 = st.columns(3)
-        size = c1.slider("Crop size", 0.2, 1.0, 1.0, 0.05, key="crop_size")
-        center_x = c2.slider("Left ↔ right", 0.0, 1.0, 0.5, 0.01, key="crop_x")
-        center_y = c3.slider("Top ↔ bottom", 0.0, 1.0, 0.5, 0.01, key="crop_y")
-        crop = square_crop(center_x, center_y, size, *photo.size)
+        crop = find_egg_bite(photo)
+        with st.expander("Adjust the crop (only if the egg bite wasn't found)", expanded=crop is None):
+            manual = st.toggle("Crop by hand", value=crop is None, key="manual_crop")
+            c1, c2, c3 = st.columns(3)
+            size = c1.slider("Crop size", 0.2, 1.0, 0.4, 0.05, key="crop_size", disabled=not manual)
+            center_x = c2.slider("Left ↔ right", 0.0, 1.0, 0.5, 0.01, key="crop_x", disabled=not manual)
+            center_y = c3.slider("Top ↔ bottom", 0.0, 1.0, 0.5, 0.01, key="crop_y", disabled=not manual)
+        if manual:
+            crop = square_crop(center_x, center_y, size, *photo.size)
+        if crop is None:
+            st.warning("Couldn't find the egg bite automatically. Crop it by hand above.")
         preview, cropped = st.columns([1.4, 1])
-        preview.image(photo, caption="Original photo")
-        cropped.image(apply_crop(photo, crop), caption="What the model sees")
+        preview.image(photo, caption="Your snapshot")
+        cropped.image(apply_crop(photo, crop), caption="Egg bite found (what the model checks)")
     elif uploaded is None:
         with st.container(border=True):
             st.markdown("### Start with one clear photo")

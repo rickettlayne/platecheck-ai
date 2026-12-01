@@ -165,8 +165,10 @@ def check_no_leakage(rows: list[dict]) -> None:
                 raise ValueError(f"{field} {value} appears in both {seen[value]} and {row['split']}.")
 
 
-def load_crops(path: Path) -> dict:
-    """Load crops.json (image sha256 -> normalized box); missing file means no crops."""
+def load_crops(path: Path | None) -> dict:
+    """Load crops.json (image sha256 -> normalized box); no file means automatic crops."""
+    if path is None:
+        return {}
     path = Path(path)
     if not path.is_file():
         return {}
@@ -201,6 +203,17 @@ def apply_crop(image: Image.Image, box: dict | None) -> Image.Image:
     return image.crop((round(box["left"] * w), round(box["top"] * h),
                        round((box["left"] + box["width"]) * w),
                        round((box["top"] + box["height"]) * h)))
+
+
+def model_crop(image: Image.Image, box: dict | None = None) -> Image.Image:
+    """The image the model sees: a given box, else the automatically found egg bite.
+
+    Training, evaluation and the app all go through here, so they crop the same way.
+    """
+    if box is None:
+        from src.autocrop import find_egg_bite
+        box = find_egg_bite(image)
+    return apply_crop(image, box)
 
 
 def square_crop(center_x: float, center_y: float, size: float, width: int, height: int) -> dict:
