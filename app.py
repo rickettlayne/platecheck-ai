@@ -207,7 +207,7 @@ with check_column:
                         st.markdown("**The model checks for**\n" +
                                     "\n".join(f"- {item}" for item in CHECKS))
                         st.caption("The score runs from 0 to 1: how closely this egg bite "
-                                      "matches the photos you approved. The likely cause comes "
+                                      "matches the photos you approved. The cause hint comes "
                                       "from the most similar photos you flagged, so treat it "
                                       "as a hint, not a diagnosis.")
             try:
