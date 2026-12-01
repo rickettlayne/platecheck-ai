@@ -31,12 +31,47 @@ def verdict_badge(status: str) -> str:
 </div>"""
 
 
+# Kitchens + Kocktails look: near-black, glowing gold, serif headings (Playfair
+# Display) with Inter for text. Without internet the fonts fall back to Georgia/system.
+BRAND_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+html, body, [class*="css"], .stMarkdown, p, label, input, button { font-family: 'Inter', system-ui, sans-serif; }
+h1, h2, h3, .brand-serif { font-family: 'Playfair Display', Georgia, serif !important;
+  color: #D4AE62 !important; letter-spacing: .005em; }
+h1 { font-weight: 600 !important; text-shadow: 0 0 24px rgba(212,174,98,.25); }
+[data-testid="stAppViewContainer"] { background:
+  radial-gradient(1200px 600px at 85% -10%, rgba(201,164,92,.10), transparent 60%), #121313; }
+[data-testid="stSidebar"] { background: #0D0E0E; border-right: 1px solid rgba(201,164,92,.25); }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color: rgba(201,164,92,.45) !important;
+  box-shadow: 0 0 18px rgba(201,164,92,.08); border-radius: 14px; }
+[data-testid="stMetricValue"] { font-family: 'Playfair Display', Georgia, serif; color: #EDE6D6; }
+.stButton button[kind="primary"] { background: linear-gradient(180deg,#D9B66B,#B8914A);
+  color: #121313; border: 0; font-weight: 600; letter-spacing: .02em; }
+[data-testid="stExpander"] details { border-color: rgba(201,164,92,.30); }
+[data-testid="stAlertContentInfo"], [data-testid="stAlertContainer"] { color: #EDE6D6 !important; }
+div[data-testid="stAlert"] > div { background: rgba(201,164,92,.10) !important;
+  border-left: 3px solid #C9A45C; color: #EDE6D6 !important; }
+div[data-testid="stAlert"] p { color: #EDE6D6 !important; }
+hr { border-color: rgba(201,164,92,.25); }
+.brand-eyebrow { color: #C9A45C; letter-spacing: .22em; font-size: .78rem; font-weight: 600; }
+</style>
+"""
+
+
+def eyebrow(text: str) -> None:
+    """Small gold all-caps line above a page title."""
+    st.markdown(f"<div class='brand-eyebrow'>{text}</div>", unsafe_allow_html=True)
+
+
 def sidebar() -> None:
-    """Brand and page links; the default file-name navigation is hidden in config.toml."""
+    """Brand styles, sidebar title and page links (file-name navigation is hidden)."""
+    st.markdown(BRAND_CSS, unsafe_allow_html=True)
     with st.sidebar:
         st.markdown(
-            "<div style='font-size:1.35rem;font-weight:700;letter-spacing:.01em;'>"
-            "🍽️ PlateCheck AI</div>"
+            "<div class='brand-eyebrow'>KITCHENS + KOCKTAILS</div>"
+            "<div class='brand-serif' style='font-size:1.6rem;font-weight:600;margin-top:2px;'>"
+            "PlateCheck AI</div>"
             "<div style='opacity:.65;font-size:.85rem;margin:2px 0 14px;'>"
             "Egg bite quality check</div>", unsafe_allow_html=True)
         st.page_link("app.py", label="Check an egg bite", icon=":material/egg:")

@@ -9,13 +9,13 @@ from pathlib import Path
 import streamlit as st
 
 from src.model import owner_pass_threshold
-from src.ui import sidebar
+from src.ui import eyebrow, sidebar
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_META = Path(os.environ.get("PLATECHECK_MODEL_DIR", ROOT / "models")) / "appearance.json"
 RESULTS = Path(os.environ.get("PLATECHECK_RESULTS_DIR", ROOT / "results"))
 NAMES = {"acceptable": "Acceptable", "appearance_review": "Needs review"}
-GOOD, BAD, PANEL, LINE = "#3FB37F", "#E5534B", "#24272C", "#3A3E45"
+GOOD, BAD, PANEL, LINE = "#3FB37F", "#E5534B", "#1D1E20", "#5A4A2A"
 
 
 def name(label: str) -> str:
@@ -55,7 +55,7 @@ def confusion_html(labels: list[str], matrix: list[list[int]]) -> str:
 
 st.set_page_config(page_title="PlateCheck AI · Evaluation", page_icon="📊", layout="wide")
 sidebar()
-st.caption("PLATECHECK AI  /  MODEL EVALUATION")
+eyebrow("PLATECHECK AI  ·  MODEL EVALUATION")
 st.title("How the model was tested")
 
 if not MODEL_META.is_file():

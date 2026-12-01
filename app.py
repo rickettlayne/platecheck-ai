@@ -13,7 +13,7 @@ from src.explain import CHECKS, band, likely_cause, load_references
 from src.images import decode_photo
 from src.photo_weight import read_weight_candidates, to_grams
 from src.records import RESULTS_DIR, save_prediction
-from src.ui import sidebar, verdict_badge
+from src.ui import eyebrow, sidebar, verdict_badge
 from src.weight_check import check_weight, load_standards
 
 MODEL_DIR = Path(os.environ.get("PLATECHECK_MODEL_DIR", Path(__file__).parent / "models"))
@@ -64,7 +64,7 @@ def read_scale(data: bytes) -> None:
 
 st.set_page_config(page_title="PlateCheck AI", page_icon="🍽️", layout="wide")
 sidebar()
-st.caption("PLATECHECK AI  /  STUDENT PROOF OF CONCEPT")
+eyebrow("PLATECHECK AI  ·  KITCHENS + KOCKTAILS")
 st.title("A more consistent plate.")
 st.write("Snap the egg bite on the scale. PlateCheck finds the egg bite, reads the weight and checks both.")
 
