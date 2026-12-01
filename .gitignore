@@ -25,7 +25,16 @@ __pycache__/
 
 # Local project data and model artifacts
 data/
-models/
-results/
+models/*
+!models/appearance.pt
+!models/appearance.json
+!models/references.json
+results/*
+!results/evaluation/
+results/evaluation/*
+!results/evaluation/metrics.json
+!results/evaluation/crossval.json
+!results/evaluation/confusion_matrix.png
+!results/evaluation/test_predictions.csv
 review/
 docs/recipe-and-standards.json

@@ -1,9 +1,39 @@
 # PlateCheck AI
 
-Computer vision for consistent meals and portions. The first local prototype supports
-photo upload/preview, manual net-weight entry, tare confirmation, and weight checks.
-The appearance training, evaluation and PASS/REVIEW pipeline is implemented; results
-stay **NOT READY** until a model is trained on the owner's labeled photos.
+Computer vision for consistent meals and portions. It checks an egg bite's appearance (ResNet-18 transfer learning) and portion weight
+(read from the scale in the same photo) and answers PASS or REVIEW. Course project for
+MSAIS 5305 Deep Learning and a student proof of concept for Kitchens + Kocktails.
+
+## Quick start (for reviewers)
+
+The trained model is included, so you can run the app without the training photos.
+You need Python 3.11 or newer and Git. The first install downloads about 1 GB (PyTorch).
+
+**Mac or Linux (Terminal):**
+
+```bash
+git clone https://github.com/rickettlayne/platecheck-ai.git
+cd platecheck-ai
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-train.txt
+.venv/bin/python -m streamlit run app.py
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/rickettlayne/platecheck-ai.git
+cd platecheck-ai
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements-train.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+Your browser opens http://localhost:8501. Upload a photo of an egg bite on a scale and
+select **Check Egg Bite**. If the scale can't be read, type the weight in grams.
+The **Model evaluation** page in the sidebar shows the test results. Press Control+C in
+the terminal to stop the app. Without the photos, retraining is not possible, but every
+test that doesn't need them runs with `python -m unittest discover -s tests`.
 
 ## Run the prototype
 
