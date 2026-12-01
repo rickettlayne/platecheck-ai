@@ -30,7 +30,7 @@ def photo_file() -> BytesIO:
 
 class PrototypeTests(unittest.TestCase):
     def test_empty_submission_explains_missing_inputs(self):
-        app = AppTest.from_file(str(APP)).run()
+        app = AppTest.from_file(str(APP), default_timeout=30).run()
         self.assertFalse(app.exception)
         app.button(key="check").click().run()
         self.assertFalse(app.exception)
@@ -47,7 +47,7 @@ class PrototypeTests(unittest.TestCase):
     def test_weight_results_and_invalidation(self):
         # AppTest has no uploader interaction API; provide the upload at its boundary.
         with patch("streamlit.file_uploader", return_value=photo_file()):
-            app = AppTest.from_file(str(APP)).run()
+            app = AppTest.from_file(str(APP), default_timeout=30).run()
             app.checkbox[0].check()
             for weight, expected in ((54.0, "Underweight"), (60.0, "Within range"),
                                      (76.0, "Overweight")):
@@ -67,7 +67,7 @@ class PrototypeTests(unittest.TestCase):
 
     def test_invalid_photo(self):
         with patch("streamlit.file_uploader", return_value=BytesIO(b"not a photo")):
-            app = AppTest.from_file(str(APP)).run()
+            app = AppTest.from_file(str(APP), default_timeout=30).run()
             self.assertFalse(app.exception)
             self.assertIn("could not be opened", app.error[0].value)
 
@@ -93,7 +93,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(decoded.size, (80, 60))
         self.assertGreater(decoded.getpixel((0, 0))[0], 240)
         with patch("streamlit.file_uploader", return_value=output):
-            app = AppTest.from_file(str(APP)).run()
+            app = AppTest.from_file(str(APP), default_timeout=30).run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
 

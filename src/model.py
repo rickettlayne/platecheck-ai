@@ -110,6 +110,32 @@ class AppearanceModel:
         probabilities = torch.softmax(self.model(batch), dim=1)
         return probabilities[:, self.positive_index].tolist()
 
+    @torch.no_grad()
+    def feature_maps(self, image: Image.Image) -> torch.Tensor:
+        """ResNet-18 layer4 activations (512 x 7 x 7) for an already-cropped image."""
+        net = self.model
+        x = self.transform(image.convert("RGB")).unsqueeze(0)
+        x = net.maxpool(net.relu(net.bn1(net.conv1(x))))
+        return net.layer4(net.layer3(net.layer2(net.layer1(x))))[0]
+
+    def features(self, image: Image.Image) -> list[float]:
+        """The 512 pooled features the head classifies, for an already-cropped image."""
+        return self.feature_maps(image).mean(dim=(1, 2)).tolist()
+
+    def review_map(self, image: Image.Image):
+        """Class activation map: where the features push the score toward review.
+
+        With a linear head on global-average-pooled features this is exact (Zhou et
+        al., 2016): each 7 x 7 cell's contribution to the review-minus-acceptable logit.
+        Returns a 7 x 7 list of values scaled to 0-1.
+        """
+        maps = self.feature_maps(image)
+        weights = self.model.fc.weight.detach()
+        direction = weights[1 - self.positive_index] - weights[self.positive_index]
+        cam = torch.einsum("c,chw->hw", direction, maps).clamp(min=0)
+        peak = float(cam.max())
+        return (cam / peak if peak > 0 else cam).tolist()
+
     def predict(self, image: Image.Image, crop: dict | None = None) -> Prediction:
         """Classify one photo; without a crop, the egg bite is found automatically."""
         score = self.acceptable_scores([model_crop(image, crop)])[0]

@@ -7,8 +7,9 @@ from pathlib import Path
 import streamlit as st
 
 from src.autocrop import find_egg_bite
-from src.dataset import apply_crop, square_crop
+from src.dataset import apply_crop, model_crop, square_crop
 from src.decision import NOT_READY, PASS, decide
+from src.explain import CHECKS, band, likely_cause, load_references, overlay
 from src.images import decode_photo
 from src.photo_weight import read_weight_candidates, to_grams
 from src.records import RESULTS_DIR, save_prediction
@@ -160,7 +161,8 @@ with check_column:
         prediction = None
         if not errors and model is not None:
             try:
-                prediction = model.predict(decode_photo(uploaded.getvalue(), preview=False), crop)
+                full_photo = decode_photo(uploaded.getvalue(), preview=False)
+                prediction = model.predict(full_photo, crop)
             except (ValueError, RuntimeError, OSError) as exc:
                 errors.append(f"Appearance check failed; no result was recorded. ({exc})")
         if errors:
@@ -174,16 +176,38 @@ with check_column:
                 model.metadata["positive_class"] if model else "acceptable", model_error)
             with st.container(border=True):
                 st.markdown(verdict_badge(decision.status), unsafe_allow_html=True)
+                heat = None
                 if prediction:
-                    verdict = ("Acceptable" if prediction.acceptable_score >= model.threshold
-                               else "Needs review")
-                    st.write(f"**Appearance:** {verdict} · score {prediction.acceptable_score:.2f} "
+                    score = prediction.acceptable_score
+                    verdict = "Acceptable" if score >= model.threshold else "Needs review"
+                    st.write(f"**Appearance:** {verdict} · score {score:.2f} "
                              f"(pass ≥ {model.threshold:.2f})")
+                    try:
+                        cropped_photo = model_crop(full_photo, crop)
+                        hint = band(score, model.threshold)
+                        references = load_references(MODEL_DIR)
+                        cause = None
+                        if references and not hint.startswith("Clearly"):
+                            cause = likely_cause(model.features(cropped_photo), references)
+                        st.caption(hint + (f". Likely cause: {cause.lower()}." if cause else "."))
+                        heat = overlay(cropped_photo, model.review_map(cropped_photo))
+                    except (ValueError, RuntimeError, OSError, KeyError):
+                        pass  # The explanation is optional; the result above stands.
                 else:
                     st.write(f"**Appearance:** {model_error}")
                 from_scale = weight == st.session_state.get("scale_weight")
                 st.write("**Weight:** Skipped" if skip_weight
                          else f"**Weight:** {status.capitalize()} · {weight:g} g")
+                if heat is not None:
+                    with st.expander("Why this appearance score?"):
+                        left, right = st.columns([1, 1.2])
+                        left.image(heat, caption="Red areas pushed the score toward review")
+                        right.markdown("**The model checks for**\n" +
+                                       "\n".join(f"- {item}" for item in CHECKS))
+                        right.caption("The score runs from 0 to 1: how closely this egg bite "
+                                      "matches the photos you approved. The likely cause comes "
+                                      "from the most similar photos you flagged, so treat it "
+                                      "as a hint, not a diagnosis.")
             try:
                 save_prediction({
                     "image_sha256": image_id, "model_version": model.version if model else "",

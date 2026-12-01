@@ -197,7 +197,23 @@ class TrainingSmokeTests(unittest.TestCase):
             rendered = "\n".join(item.value for item in app.markdown)
             self.assertRegex(rendered, "PASS|REVIEW")
             self.assertIn("pass ≥", rendered)
+            self.assertTrue(any("standard" in c.value for c in app.caption))
+            self.assertTrue(app.expander)
             self.assertNotIn("Model not trained", rendered)
+
+    def test_review_map_and_references(self):
+        from src.explain import build_references, likely_cause
+        from src.model import AppearanceModel
+        model = AppearanceModel(self.root / "models")
+        image = Image.new("RGB", (120, 120), (214, 160, 60))
+        cam = model.review_map(image)
+        self.assertEqual((len(cam), len(cam[0])), (7, 7))
+        self.assertTrue(all(0 <= v <= 1 for row in cam for v in row))
+        with open(self.root / "photos.csv", newline="") as handle:
+            rows = list(csv.DictReader(handle))[:6]
+        refs = build_references(model, rows, self.photos)
+        self.assertEqual(len(refs[0]["features"]), 512)
+        likely_cause(refs[0]["features"], refs)
 
 
 if __name__ == "__main__":

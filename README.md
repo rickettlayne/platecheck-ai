@@ -23,7 +23,15 @@ Upload a JPEG/PNG (or take a camera photo) with the egg bite on the scale. The a
 reads the scale display in that same photo and fills in the weight. Check the
 number against the photo and select **Check Egg Bite**. The app finds the egg bite
 in the snapshot and crops to it automatically (`src/autocrop.py`); a collapsed
-"Adjust the crop" panel is there only if it can't find one. The "I zeroed the scale" box starts checked; untick it if the dish
+"Adjust the crop" panel is there only if it can't find one.
+
+Under the result, a plain-language line explains the appearance score ("Below the
+standard", "Borderline", "Clearly meets the standard") and, when it falls short, a
+likely cause taken from the most similar photos the owner flagged ("cheese missing or
+too little" or "cheese not melted enough"). **Why this appearance score?** shows a red
+overlay of the areas that pushed the score toward review (a class activation map) and
+what the model checks for. The model itself only knows acceptable vs needs review, so
+the cause is a hint, not a diagnosis. The "I zeroed the scale" box starts checked; untick it if the dish
 wasn't tared. The result shows a large green check (PASS), red X (REVIEW) or grey
 ! (NOT READY). Without a trained model the
 overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
@@ -140,6 +148,7 @@ are fine) and the reviewed crops in `config/photo-crops.json`:
 
 ```bash
 .venv/bin/python -m src.train      # splits by batch, trains on train+val, picks the threshold by 5-fold CV
+.venv/bin/python -m src.explain    # saves similar-photo references for the "likely cause" hint
 .venv/bin/python -m src.evaluate   # one run on the untouched test split
 .venv/bin/python -m src.crossval   # supplementary 5-fold grouped estimate for tiny datasets
 ```
