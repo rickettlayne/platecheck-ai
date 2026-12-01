@@ -20,9 +20,17 @@ evaluation and the app. The head trains on train + val, and the threshold comes 
 | Validation | 5 | 6 |
 | Test (untouched) | 4 | 6 |
 
-Threshold on the acceptable score: **0.382** (first model: 0.739), frozen before testing.
+Threshold on the acceptable score: the model chose **0.382** (first model: 0.739). After
+testing, the owner set the pass mark to **0.30** in `config/appearance-standards.json`
+(`pass_threshold`), trading some missed defects for fewer good egg bites sent to review.
+The owner also raised the weight limit to **55–75 g**. Results are shown at both marks.
 
 ## Held-out test set (10 photos, 10 separate egg bites)
+
+**At the owner's 0.30 pass mark (what the app uses):** accuracy **70%** vs 60% baseline;
+4 of 4 good egg bites pass; 3 of 6 defects caught (egg_012, egg_024, egg_025 pass).
+
+**At the model's own 0.382:**
 
 | | Predicted acceptable | Predicted review |
 |---|---|---|
@@ -40,7 +48,8 @@ Threshold on the acceptable score: **0.382** (first model: 0.739), frozen before
 ## Supplementary 5-fold grouped cross-validation (all 53 photos)
 
 - ROC AUC (acceptable score) **0.91** (first model 0.84).
-- At the model's 0.382 threshold: **16 of 22** good egg bites pass, **25 of 31** defects caught.
+- At the owner's 0.30 pass mark: **19 of 22** good egg bites pass, **23 of 31** defects caught.
+- At the model's 0.382: **16 of 22** good egg bites pass, **25 of 31** defects caught.
 - At a 0.5 cut-off: acceptable recall 0.73 (16/22), review recall 0.87 (27/31).
 - A fresh head is trained per fold; the saved model and test result are unchanged.
 

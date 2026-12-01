@@ -27,7 +27,7 @@ in the snapshot and crops to it automatically (`src/autocrop.py`); a collapsed
 wasn't tared. The result shows a large green check (PASS), red X (REVIEW) or grey
 ! (NOT READY). Without a trained model the
 overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
-**55–70 g** range in `config/weight-standards.json`. Each submitted check is saved
+**55–75 g** range in `config/weight-standards.json`. Each submitted check is saved
 to `results/predictions.csv`, including whether the weight came from the scale
 photo, was typed, or was skipped (uploaded photos are not copied; a camera photo is
 saved only with its check). Changing an input clears the previous result.
@@ -65,7 +65,7 @@ Other platforms use the display reader plus typing.
 
 The current local photo manifest is imported from the owner's `photos_v2.csv`.
 Its already-corrected gram values are preserved numerically and displayed as
-whole numbers. The latest confirmed range is 55–70 g inclusive, with a 60 g target.
+whole numbers. The latest confirmed range is 55–75 g inclusive (raised from 70 g by the owner on Dec 1), with a 60 g target.
 
 To run the private-photo regression tests without committing photos:
 
@@ -99,13 +99,14 @@ Honest demo photos come from the held-out test set (the model never trained on t
 
 | Photo | Label | Grams | What it shows |
 |---|---|---|---|
-| egg_039.jpg | acceptable | 73 | Appearance passes, but REVIEW for overweight: two independent checks |
+| egg_039.jpg | acceptable | 73 | Clean **PASS**: good appearance and within 55–75 g |
+| egg_038.jpg | acceptable (training photo) | 77 | Appearance passes, but REVIEW for overweight: two independent checks |
 | egg_050.jpg | review (no cheese) | 64 | Weight is fine, appearance sends it to REVIEW |
 | egg_053.jpg | review (no cheese) | 50 | Both checks fail: no cheese and underweight |
-| egg_025.jpg | review (unmelted cheese) | 73 | A known miss on appearance (passes it), still REVIEW for overweight |
+| egg_025.jpg | review (unmelted cheese) | 73 | A known miss: passes at the 0.30 pass mark |
 
-For a clean **PASS**, weigh a fresh egg bite (55–70 g, cheese at least ~30% melted)
-and photograph it live.
+A fresh egg bite photographed live (55–75 g, cheese at least ~30% melted) also makes a
+good PASS demo.
 
 Presenting from a different computer: clone the repo, follow the install steps
 below, and copy the trained `models/` folder (and `results/` for the Evaluation

@@ -42,6 +42,12 @@ crops through `model_crop()`. Retrained on train + val with a 5-fold CV threshol
 and ±30% brightness: test accuracy 80% (4/4 good pass, 4/6 defects caught), CV AUC 0.91.
 See `docs/RESULTS.md`.
 
+**Owner settings after testing — December 1, 2026:** appearance pass mark set to 0.30
+(`pass_threshold` in `config/appearance-standards.json`, overriding the trained 0.382) and
+weight range widened to 55–75 g. At 0.30: test 70% (4/4 good pass, 3/6 defects caught);
+CV 19/22 good pass, 23/31 defects caught. Result card wording simplified; disclaimer and
+saved-check lines removed from the card (checks are still saved).
+
 **UI update — December 1, 2026 (owner testing):** Tare box checked by default; large
 check / X / ! badge for PASS / REVIEW / NOT READY; sidebar shows "Check an egg bite" and
 "Model evaluation" with icons; the Evaluation page draws a themed confusion matrix in
@@ -61,7 +67,7 @@ trained on real photos yet; no accuracy is claimed. The "Current Status" paragra
 below is historical.
 
 **Confirmed weight correction — November 24, 2026:** The owner confirmed target
-60 g, minimum 55 g, maximum 70 g (inclusive). Active weight settings are now
+60 g, minimum 55 g, maximum 70 g (inclusive; raised to 75 g on Dec 1, see below). Active weight settings are now
 confirmed. Historical recorded weights were a factor of ten too small: 5.1 and
 7.3 represent 51 and 73 g. The local CSV and corrected workbook use whole grams;
 missing weights stay missing. Original appearance labels and notes are preserved.

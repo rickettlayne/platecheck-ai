@@ -119,11 +119,17 @@ crossval_path = RESULTS / "evaluation/crossval.json"
 if crossval_path.is_file():
     cv = json.loads(crossval_path.read_text())
     st.subheader(f"{cv['folds']}-fold cross-validation ({cv['photos']} photos)")
-    recall = cv["at_threshold_0_5"]["recall"]
-    columns = st.columns(1 + len(recall))
+    columns = st.columns(3)
     columns[0].metric("ROC AUC", f"{cv['roc_auc_acceptable']:.2f}")
-    for column, (label, value) in zip(columns[1:], recall.items()):
-        column.metric(f"{name(label)} recall", f"{value:.0%}")
+    at = cv.get("at_model_threshold")
+    if at:
+        columns[1].metric(f"Good egg bites passed (pass ≥ {at['threshold']:.2f})",
+                          f"{at['acceptable_passed']} of {at['acceptable_total']}")
+        columns[2].metric("Defects caught", f"{at['review_caught']} of {at['review_total']}")
+    else:
+        recall = cv["at_threshold_0_5"]["recall"]
+        for column, (label, value) in zip(columns[1:], recall.items()):
+            column.metric(f"{name(label)} recall at 0.5", f"{value:.0%}")
     st.caption(cv["note"])
 
 predictions = RESULTS / "predictions.csv"
