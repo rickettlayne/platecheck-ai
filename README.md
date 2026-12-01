@@ -110,6 +110,8 @@ Restart the app afterwards: it then shows **PASS** or **REVIEW** with reasons,
 saves every check to `results/predictions.csv`, and the **Evaluation** page shows
 the test metrics and lets you export saved checks.
 
+First results are in [docs/RESULTS.md](docs/RESULTS.md).
+
 ## Start here
 
 Read [DESIGN.md](DESIGN.md) before writing code. It contains the prototype scope, proposed architecture, data plan, visual style, pending decisions, and laptop handoff updated November 18, 2026.

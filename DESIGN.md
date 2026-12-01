@@ -7,6 +7,12 @@ This portable design reference is adapted from the November 9 specification and 
 
 ## 1. Project Overview & Context
 
+**First trained model — December 1, 2026:** see `docs/RESULTS.md`. Held-out test
+accuracy 70% on 10 photos (majority baseline 60%); review recall 1.00, acceptable
+recall 0.25 at the validation-chosen threshold 0.739; 5-fold cross-validation AUC 0.84.
+Trained with Python 3.13.7 (3.11 is not installed on the owner's Mac);
+`requirements-train-lock.txt` records that environment.
+
 **Owner appearance standard — December 1, 2026:** Cheese on top that is partially
 melted is acceptable. Missing cheese, or cheese less than about 30% melted, is
 `appearance_review`. Recorded in `config/appearance-standards.json`. Scale displays
