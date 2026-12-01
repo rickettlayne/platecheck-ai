@@ -1,0 +1,10 @@
+{
+  "version": "owner-confirmed-2026-12-01",
+  "confirmed": true,
+  "acceptable": "Cheese on top, at least about 30% melted; partially melted cheese is acceptable.",
+  "appearance_review": [
+    "Cheese missing from the top",
+    "Cheese less than about 30% melted"
+  ],
+  "notes": "Dark sausage spots alone do not mean burnt. Melt percentage is judged visually by the owner; the model learns from the owner's labels, not from this text."
+}

@@ -7,6 +7,14 @@ This portable design reference is adapted from the November 9 specification and 
 
 ## 1. Project Overview & Context
 
+**Owner appearance standard — December 1, 2026:** Cheese on top that is partially
+melted is acceptable. Missing cheese, or cheese less than about 30% melted, is
+`appearance_review`. Recorded in `config/appearance-standards.json`. Scale displays
+on this scale read in tens of grams without a meaningful decimal (4.7 means 47 g,
+confirmed by the owner). Twelve owner-supplied photos of egg bites without cheese
+(egg_042–egg_053) were added as `appearance_review`; the combined manifest is
+`config/photos_v3.csv`.
+
 **Implementation update — December 1, 2026:** Added the appearance pipeline:
 batch-grouped splits that also join shared samples and identical images
 (`src/dataset.py`), frozen ResNet-18 training with class-weighted cross-entropy and
