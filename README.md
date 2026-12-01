@@ -29,6 +29,8 @@ py -m venv .venv
 .venv\Scripts\python -m streamlit run app.py
 ```
 
+**Sample egg-bite photos:** [download from Dropbox](https://www.dropbox.com/scl/fo/v46232r45a68yd3vzv0e1/AC45DWuKb6n5owM3lOgPLWU?rlkey=uce80tiqa8ejzhb1y349lkwgu&st=pam1h4a0&dl=0), then upload one in the app.
+
 Your browser opens http://localhost:8501. Upload a photo of an egg bite on a scale and
 select **Check Egg Bite**. If the scale can't be read, type the weight in grams.
 The **Model evaluation** page in the sidebar shows the test results. Press Control+C in
