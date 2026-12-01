@@ -216,5 +216,6 @@ To verify the design reached another computer, open DESIGN.md and check for **La
 
 ## Presentation and study guide
 
+- Slide deck (PDF): [docs/PlateCheck_AI_slide_deck.pdf](docs/PlateCheck_AI_slide_deck.pdf)
 - Study guide: [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md)
 - Deck source and speaker notes: [docs/presentation/](docs/presentation/)
