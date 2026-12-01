@@ -7,7 +7,7 @@ MSAIS 5305 Deep Learning and a student proof of concept for Kitchens + Kocktails
 ## Quick start (for reviewers)
 
 The trained model is included, so you can run the app without the training photos.
-You need Python 3.11 or newer and Git. The first install downloads about 1 GB (PyTorch).
+You need Python 3.11, 3.12 or 3.13 (PyTorch 2.8 has no 3.14 build yet) and Git. The first install downloads about 1 GB (PyTorch).
 
 **Mac or Linux (Terminal):**
 
