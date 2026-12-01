@@ -175,21 +175,17 @@ with check_column:
             with st.container(border=True):
                 st.markdown(verdict_badge(decision.status), unsafe_allow_html=True)
                 if prediction:
-                    st.write(f"**Appearance:** {prediction.label.replace('_', ' ')} · "
-                             f"acceptable score {prediction.acceptable_score:.2f} "
-                             f"(threshold {model.threshold:.2f})")
+                    verdict = ("Acceptable" if prediction.acceptable_score >= model.threshold
+                               else "Needs review")
+                    st.write(f"**Appearance:** {verdict} · score {prediction.acceptable_score:.2f} "
+                             f"(pass ≥ {model.threshold:.2f})")
                 else:
                     st.write(f"**Appearance:** {model_error}")
                 from_scale = weight == st.session_state.get("scale_weight")
-                st.write("**Weight:** SKIPPED — portion weight was not assessed." if skip_weight
-                         else f"**Weight:** {status} · {weight:g} g "
-                              f"({'read from the scale' if from_scale else 'typed'})")
-                for reason in decision.reasons:
-                    st.write(f"- {reason}")
-                st.caption("Scores are model confidence, not guaranteed correctness. "
-                           "Photos cannot show internal doneness, taste or food safety.")
+                st.write("**Weight:** Skipped" if skip_weight
+                         else f"**Weight:** {status.capitalize()} · {weight:g} g")
             try:
-                record = save_prediction({
+                save_prediction({
                     "image_sha256": image_id, "model_version": model.version if model else "",
                     "settings_version": standards["version"], "crop": crop,
                     "appearance_label": prediction.label if prediction else "",
@@ -199,7 +195,6 @@ with check_column:
                         "scale photo" if from_scale else "typed"),
                     "decision": decision.status, "reasons": decision.reasons,
                 }, RESULTS, uploaded.getvalue() if source == "Take a photo" else None)
-                st.caption(f"Saved as check {record['run_id']} in results/predictions.csv.")
             except OSError as exc:
                 st.warning(f"The result is shown but could not be saved: {exc}")
     elif model is None:

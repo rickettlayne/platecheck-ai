@@ -31,7 +31,7 @@ class PhotoWeightTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
             text = "\n".join(x.value for x in app.markdown)
-            self.assertIn("SKIPPED", text)
+            self.assertIn("Weight:** Skipped", text)
             self.assertIn("NOT READY", text)
 
     def test_scale_reading_fills_weight_automatically(self):
@@ -44,12 +44,12 @@ class PhotoWeightTests(unittest.TestCase):
             app.checkbox(key="tared").check()
             app.button(key="check").click().run()
             text = "\n".join(x.value for x in app.markdown)
-            self.assertIn("WITHIN RANGE · 62 g (read from the scale)", text)
+            self.assertIn("Within range · 62 g", text)
             # Typing over the reading is always allowed.
-            app.number_input[0].set_value(75.0).run()
+            app.number_input[0].set_value(80.0).run()
             app.button(key="check").click().run()
             text = "\n".join(x.value for x in app.markdown)
-            self.assertIn("OVERWEIGHT · 75 g (typed)", text)
+            self.assertIn("Overweight · 80 g", text)
 
     def test_reading_without_unit_is_grams_and_new_photo_resets(self):
         with patch("streamlit.file_uploader", return_value=photo_file()) as upload, \

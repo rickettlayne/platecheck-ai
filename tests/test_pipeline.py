@@ -104,6 +104,16 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(decide("acceptable", .9, .6, "SKIPPED", True).status, REVIEW)
         self.assertEqual(decide("acceptable", .9, .6, "UNDERWEIGHT", True).status, REVIEW)
 
+    def test_owner_pass_threshold(self):
+        import json, tempfile
+        from src.model import owner_pass_threshold
+        self.assertEqual(owner_pass_threshold(), 0.30)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "standards.json"
+            path.write_text(json.dumps({"pass_threshold": 2}))
+            self.assertIsNone(owner_pass_threshold(path))
+            self.assertIsNone(owner_pass_threshold(Path(folder) / "missing.json"))
+
     def test_missing_model_or_settings_is_not_ready(self):
         result = decide(None, None, None, "WITHIN RANGE", True)
         self.assertEqual((result.status, result.reasons), (NOT_READY, ["Model not trained"]))
@@ -186,7 +196,7 @@ class TrainingSmokeTests(unittest.TestCase):
             self.assertFalse(app.exception)
             rendered = "\n".join(item.value for item in app.markdown)
             self.assertRegex(rendered, "PASS|REVIEW")
-            self.assertIn("acceptable score", rendered)
+            self.assertIn("pass ≥", rendered)
             self.assertNotIn("Model not trained", rendered)
 
 

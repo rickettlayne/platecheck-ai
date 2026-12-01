@@ -8,6 +8,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.model import owner_pass_threshold
 from src.ui import sidebar
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,9 +67,13 @@ version = meta["model_version"].split("-head-")[-1]
 a, b, c = st.columns(3)
 a.metric("Model trained", f"{version[:4]}-{version[4:6]}-{version[6:8]}" if version[:8].isdigit()
          else version, help=meta["model_version"])
-b.metric("Decision threshold", f"{meta['threshold']:.2f}")
+owner = owner_pass_threshold()
+b.metric("Pass mark", f"{owner if owner is not None else meta['threshold']:.2f}",
+         help=f"Trained value {meta['threshold']:.2f}" if owner is not None else None)
 c.metric("Random seed", meta["training"]["seed"])
-st.caption(f"Threshold chosen by {meta['threshold_source']}. Model: {meta['architecture']}.")
+st.caption((f"Pass mark set by the owner after testing (the model chose {meta['threshold']:.2f} by "
+            f"{meta['threshold_source']}). " if owner is not None else
+            f"Pass mark chosen by {meta['threshold_source']}. ") + f"Model: {meta['architecture']}.")
 
 st.subheader("Photos in each split")
 splits = meta["split_counts"]

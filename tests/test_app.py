@@ -49,8 +49,8 @@ class PrototypeTests(unittest.TestCase):
         with patch("streamlit.file_uploader", return_value=photo_file()):
             app = AppTest.from_file(str(APP)).run()
             app.checkbox[0].check()
-            for weight, expected in ((54.0, "UNDERWEIGHT"), (60.0, "WITHIN RANGE"),
-                                     (71.0, "OVERWEIGHT")):
+            for weight, expected in ((54.0, "Underweight"), (60.0, "Within range"),
+                                     (76.0, "Overweight")):
                 app.number_input[0].set_value(weight)
                 app.button(key="check").click().run()
                 self.assertFalse(app.exception)
@@ -60,7 +60,7 @@ class PrototypeTests(unittest.TestCase):
                 self.assertIn("NOT READY", rendered)
                 self.assertIn("Model not trained", rendered)
             app.number_input[0].set_value(60.0).run()
-            self.assertNotIn("OVERWEIGHT", "\n".join(x.value for x in app.markdown))
+            self.assertNotIn("Overweight", "\n".join(x.value for x in app.markdown))
             app.checkbox[0].uncheck()
             app.button(key="check").click().run()
             self.assertIn("zeroed", app.error[0].value)

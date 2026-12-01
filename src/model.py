@@ -63,6 +63,17 @@ class Prediction:
     acceptable_score: float
 
 
+def owner_pass_threshold(path: Path = ROOT / "config/appearance-standards.json") -> float | None:
+    """The owner's appearance pass mark (0-1), or None to use the trained threshold."""
+    try:
+        value = json.loads(Path(path).read_text()).get("pass_threshold")
+    except (OSError, ValueError):
+        return None
+    if isinstance(value, (int, float)) and 0 <= value <= 1:
+        return float(value)
+    return None
+
+
 class AppearanceModel:
     """A loaded checkpoint plus its frozen preprocessing and threshold."""
 
@@ -80,7 +91,12 @@ class AppearanceModel:
             raise ValueError("Model threshold must be between 0 and 1. Retrain the model.")
         self.classes = self.metadata["classes"]
         self.positive_index = self.classes.index(self.metadata["positive_class"])
-        self.threshold = float(threshold)
+        self.trained_threshold = float(threshold)
+        # The owner can set the pass mark in config/appearance-standards.json.
+        owner = owner_pass_threshold()
+        self.threshold = self.trained_threshold if owner is None else owner
+        self.threshold_source = ("owner setting" if owner is not None
+                                 else self.metadata.get("threshold_source", "trained"))
         self.version = self.metadata["model_version"]
         self.model = build_model(len(self.classes), pretrained=False)
         self.model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))

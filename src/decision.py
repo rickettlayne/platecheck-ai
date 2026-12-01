@@ -30,8 +30,8 @@ def decide(appearance_label: str | None, acceptable_score: float | None,
         return Decision(NOT_READY, ["Weight standards are not owner-confirmed."])
     reasons = []
     if appearance_label != positive_class or acceptable_score < threshold:
-        reasons.append(f"Appearance flagged for review (acceptable score "
-                       f"{acceptable_score:.2f} is below the {threshold:.2f} threshold).")
+        reasons.append(f"Appearance needs review (score {acceptable_score:.2f}, "
+                       f"pass mark {threshold:.2f}).")
     if weight_status == "SKIPPED" or weight_status is None:
         reasons.append("Portion weight was not checked.")
     elif weight_status != "WITHIN RANGE":
@@ -39,4 +39,4 @@ def decide(appearance_label: str | None, acceptable_score: float | None,
     if reasons:
         return Decision(REVIEW, reasons)
     return Decision(PASS, [f"Appearance acceptable (score {acceptable_score:.2f}, "
-                           f"threshold {threshold:.2f}).", "Weight within range."])
+                           f"pass mark {threshold:.2f}).", "Weight within range."])

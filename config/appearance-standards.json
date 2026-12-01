@@ -1,10 +1,12 @@
 {
-  "version": "owner-confirmed-2026-12-01",
+  "version": "owner-confirmed-2026-12-01-v2",
   "confirmed": true,
   "acceptable": "Cheese on top, at least about 30% melted; partially melted cheese is acceptable.",
   "appearance_review": [
     "Cheese missing from the top",
     "Cheese less than about 30% melted"
   ],
-  "notes": "Dark sausage spots alone do not mean burnt. Melt percentage is judged visually by the owner; the model learns from the owner's labels, not from this text."
+  "notes": "Dark sausage spots alone do not mean burnt. Melt percentage is judged visually by the owner; the model learns from the owner's labels, not from this text.",
+  "pass_threshold": 0.3,
+  "pass_threshold_note": "Set by the owner after testing on 2026-12-01 (model-chosen value was 0.382). Overrides the trained model threshold."
 }

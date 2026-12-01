@@ -88,8 +88,11 @@ def main(argv=None) -> None:
     parser.add_argument("--folds", type=int, default=5)
     args = parser.parse_args(argv)
     try:
+        from src.model import owner_pass_threshold
         meta = ROOT / "models/appearance.json"
-        threshold = json.loads(meta.read_text())["threshold"] if meta.is_file() else None
+        threshold = owner_pass_threshold()
+        if threshold is None and meta.is_file():
+            threshold = json.loads(meta.read_text())["threshold"]
         result = crossval(args.photos, args.manifest, args.crops, args.folds, threshold=threshold)
     except (OSError, ValueError) as exc:
         sys.exit(f"Cross-validation stopped: {exc}")
