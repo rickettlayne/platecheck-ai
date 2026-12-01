@@ -132,7 +132,7 @@ Aim for about one minute a slide (13 slides, 12 to 14 minutes with the demo). Ea
 10. **Solutions.** More defect photos, a written rule, automatic crop, leak-proof splits, display reader (46 of 48, 0 wrong), training on the Mac with 46 tests.
 11. **Future enhancements.** Hundreds more photos across shifts, batch IDs, fine-tune top layers, pick the threshold from real costs. Fixed camera over the pass, several items, more menu items, shift reports.
 12. **References.** ResNet paper, ImageNet, PyTorch tutorial, scikit-learn, Streamlit; AI coding assistants used; code on GitHub.
-13. **Course reflection.** Fill in your own words. Theme: the model was the easy part; data, a clear standard and honest evaluation were the real work. Thank the class, take questions.
+13. **Course reflection.** Learned: combining computer vision with other kinds of AI in one system opens up nearly unlimited opportunities. Surprised: how easy it was to build with Claude when you know where you want to go, planning an idea all the way to execution while allowing changes. Next: a RAG system for biblical content, a free website of vetted, foundational teaching material. Thank the class, take questions.
 
 ## Likely instructor questions
 
