@@ -88,11 +88,12 @@ Labels must be `acceptable` or `appearance_review`; blank labels are left out, n
 Optional crops go in `data/metadata/crops.json` (image sha256 → normalized box).
 These folders are git-ignored, so photos never reach GitHub.
 
-To import the owner's folder (photos + `photos_v2.csv`) with the reviewed crops in
-`config/photo-crops.json`:
+To import the owner's photos (folders or .zip files) using the reviewed manifest
+`config/photos_v3.csv` (53 photos; photos are matched by hash, so camera filenames
+are fine) and the reviewed crops in `config/photo-crops.json`:
 
 ```bash
-.venv/bin/python scripts/import_photos.py ~/Dropbox/PlateCheckAI
+.venv/bin/python scripts/import_photos.py ~/Dropbox/PlateCheckAI ~/Downloads/PlateCheckAIMoreDefects.zip
 ```
 
 ```bash
