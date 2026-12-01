@@ -9,7 +9,7 @@ import streamlit as st
 from src.autocrop import find_egg_bite
 from src.dataset import apply_crop, model_crop, square_crop
 from src.decision import NOT_READY, PASS, decide
-from src.explain import CHECKS, band, likely_cause, load_references, overlay
+from src.explain import CHECKS, band, likely_cause, load_references
 from src.images import decode_photo
 from src.photo_weight import read_weight_candidates, to_grams
 from src.records import RESULTS_DIR, save_prediction
@@ -176,7 +176,6 @@ with check_column:
                 model.metadata["positive_class"] if model else "acceptable", model_error)
             with st.container(border=True):
                 st.markdown(verdict_badge(decision.status), unsafe_allow_html=True)
-                heat = None
                 if prediction:
                     score = prediction.acceptable_score
                     verdict = "Acceptable" if score >= model.threshold else "Needs review"
@@ -189,8 +188,13 @@ with check_column:
                         cause = None
                         if references and not hint.startswith("Clearly"):
                             cause = likely_cause(model.features(cropped_photo), references)
-                        st.caption(hint + (f". Likely cause: {cause.lower()}." if cause else "."))
-                        heat = overlay(cropped_photo, model.review_map(cropped_photo))
+                        if cause and score >= model.threshold:
+                            note = f". Closest to photos flagged for {cause.lower()}."
+                        elif cause:
+                            note = f". Likely cause: {cause.lower()}."
+                        else:
+                            note = "."
+                        st.caption(hint + note)
                     except (ValueError, RuntimeError, OSError, KeyError):
                         pass  # The explanation is optional; the result above stands.
                 else:
@@ -198,13 +202,11 @@ with check_column:
                 from_scale = weight == st.session_state.get("scale_weight")
                 st.write("**Weight:** Skipped" if skip_weight
                          else f"**Weight:** {status.capitalize()} · {weight:g} g")
-                if heat is not None:
-                    with st.expander("Why this appearance score?"):
-                        left, right = st.columns([1, 1.2])
-                        left.image(heat, caption="Red areas pushed the score toward review")
-                        right.markdown("**The model checks for**\n" +
-                                       "\n".join(f"- {item}" for item in CHECKS))
-                        right.caption("The score runs from 0 to 1: how closely this egg bite "
+                if prediction:
+                    with st.expander("What does the appearance score mean?"):
+                        st.markdown("**The model checks for**\n" +
+                                    "\n".join(f"- {item}" for item in CHECKS))
+                        st.caption("The score runs from 0 to 1: how closely this egg bite "
                                       "matches the photos you approved. The likely cause comes "
                                       "from the most similar photos you flagged, so treat it "
                                       "as a hint, not a diagnosis.")

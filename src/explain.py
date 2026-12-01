@@ -66,18 +66,6 @@ def likely_cause(features: list[float], references: list[dict], k: int = 5) -> s
     return Counter(r["cause"] for r in nearest(features, flagged, k)).most_common(1)[0][0]
 
 
-def overlay(image: Image.Image, cam: list[list[float]], size: int = 336) -> Image.Image:
-    """Tint the parts of the cropped photo that pushed the score toward review."""
-    import numpy as np
-    base = image.convert("RGB").resize((size, size))
-    heat = Image.fromarray((np.asarray(cam, dtype=float) * 255).astype("uint8")).resize(
-        (size, size), Image.BILINEAR)
-    alpha = (np.asarray(heat, dtype=float) / 255 * .6)[..., None]
-    red = np.zeros((size, size, 3)); red[...] = (229, 83, 75)
-    mixed = np.asarray(base, dtype=float) * (1 - alpha) + red * alpha
-    return Image.fromarray(mixed.astype("uint8"))
-
-
 def load_references(model_dir: Path) -> list[dict]:
     """Reference features saved next to the model; empty if not built."""
     path = Path(model_dir) / REFERENCES_FILE

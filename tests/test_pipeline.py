@@ -201,14 +201,10 @@ class TrainingSmokeTests(unittest.TestCase):
             self.assertTrue(app.expander)
             self.assertNotIn("Model not trained", rendered)
 
-    def test_review_map_and_references(self):
+    def test_similar_photo_references(self):
         from src.explain import build_references, likely_cause
         from src.model import AppearanceModel
         model = AppearanceModel(self.root / "models")
-        image = Image.new("RGB", (120, 120), (214, 160, 60))
-        cam = model.review_map(image)
-        self.assertEqual((len(cam), len(cam[0])), (7, 7))
-        self.assertTrue(all(0 <= v <= 1 for row in cam for v in row))
         with open(self.root / "photos.csv", newline="") as handle:
             rows = list(csv.DictReader(handle))[:6]
         refs = build_references(model, rows, self.photos)

@@ -1,10 +1,8 @@
-"""Plain-language appearance context: bands, causes, similar photos and overlay."""
+"""Plain-language appearance context: bands, causes and similar photos."""
 
 import unittest
 
-from PIL import Image
-
-from src.explain import GOOD, MISSING, UNMELTED, band, cause_of, likely_cause, nearest, overlay
+from src.explain import GOOD, MISSING, UNMELTED, band, cause_of, likely_cause, nearest
 
 
 class ExplainTests(unittest.TestCase):
@@ -27,14 +25,6 @@ class ExplainTests(unittest.TestCase):
         self.assertEqual(likely_cause([0, 1], refs, k=1), UNMELTED)
         self.assertIsNone(likely_cause([1, 0], [refs[3]]))
         self.assertEqual(nearest([0, 1], refs, k=1)[0]["cause"], UNMELTED)
-
-    def test_overlay_keeps_size(self):
-        cam = [[0.0] * 7 for _ in range(7)]
-        cam[3][3] = 1.0
-        image = overlay(Image.new("RGB", (100, 100), "white"), cam, size=140)
-        self.assertEqual(image.size, (140, 140))
-        self.assertNotEqual(image.getpixel((70, 70)), (255, 255, 255))
-        self.assertEqual(image.getpixel((0, 0)), (255, 255, 255))
 
 
 if __name__ == "__main__":

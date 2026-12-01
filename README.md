@@ -28,9 +28,9 @@ in the snapshot and crops to it automatically (`src/autocrop.py`); a collapsed
 Under the result, a plain-language line explains the appearance score ("Below the
 standard", "Borderline", "Clearly meets the standard") and, when it falls short, a
 likely cause taken from the most similar photos the owner flagged ("cheese missing or
-too little" or "cheese not melted enough"). **Why this appearance score?** shows a red
-overlay of the areas that pushed the score toward review (a class activation map) and
-what the model checks for. The model itself only knows acceptable vs needs review, so
+too little" or "cheese not melted enough"). **What does the appearance score mean?** lists what the
+model checks for. (A class activation map was tried and dropped: it highlighted the dish,
+not the cheese, which would mislead staff.) The model itself only knows acceptable vs needs review, so
 the cause is a hint, not a diagnosis. The "I zeroed the scale" box starts checked; untick it if the dish
 wasn't tared. The result shows a large green check (PASS), red X (REVIEW) or grey
 ! (NOT READY). Without a trained model the

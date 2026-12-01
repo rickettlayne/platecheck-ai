@@ -122,20 +122,6 @@ class AppearanceModel:
         """The 512 pooled features the head classifies, for an already-cropped image."""
         return self.feature_maps(image).mean(dim=(1, 2)).tolist()
 
-    def review_map(self, image: Image.Image):
-        """Class activation map: where the features push the score toward review.
-
-        With a linear head on global-average-pooled features this is exact (Zhou et
-        al., 2016): each 7 x 7 cell's contribution to the review-minus-acceptable logit.
-        Returns a 7 x 7 list of values scaled to 0-1.
-        """
-        maps = self.feature_maps(image)
-        weights = self.model.fc.weight.detach()
-        direction = weights[1 - self.positive_index] - weights[self.positive_index]
-        cam = torch.einsum("c,chw->hw", direction, maps).clamp(min=0)
-        peak = float(cam.max())
-        return (cam / peak if peak > 0 else cam).tolist()
-
     def predict(self, image: Image.Image, crop: dict | None = None) -> Prediction:
         """Classify one photo; without a crop, the egg bite is found automatically."""
         score = self.acceptable_scores([model_crop(image, crop)])[0]
