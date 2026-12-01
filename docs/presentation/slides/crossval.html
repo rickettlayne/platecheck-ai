@@ -1,0 +1,15 @@
+<section id="crossval" class="accent" style="justify-content:center;">
+<p class="eyebrow">A STEADIER SECOND LOOK · 5-FOLD CROSS-VALIDATION</p>
+<div class="row" style="gap:96px; align-items:center;">
+<div class="col" style="gap:8px; width:560px;">
+<p style="font-family:'Playfair Display', Georgia, serif; font-size:220px; font-weight:600; font-variant-numeric:lining-nums; color:var(--gold); text-shadow:0 0 50px rgba(212,174,98,.35); line-height:1;">0.91</p>
+<p style="font-size:36px; font-weight:600;">ROC AUC across all 53 photos</p>
+</div>
+<div class="col grow" style="gap:28px;">
+<h2 style="font-size:56px;">The model ranks good above bad most of the time.</h2>
+<p>Every photo is scored once by a model that never trained on it. At the owner’s 0.30 pass mark it passes <b>19 of 22</b> good egg bites and flags <b>23 of 31</b> defects.</p>
+<p>Up from 0.84 with the first model, mostly thanks to the automatic crop.</p>
+</div>
+</div>
+<aside>Because ten test photos are so few, I also ran five-fold cross-validation over all 53 photos, again keeping each egg bite in a single fold and training a fresh head each time. AUC is 0.91, meaning that if you pick one good and one bad egg bite at random, the model scores the good one higher about 91 percent of the time, up from 84 with the first model. At the owner’s 0.30 pass mark it passes 19 of 22 good egg bites and flags 23 of 31 defects; at the model’s own 0.38 it was 16 and 25. That is a more realistic picture than the ten test photos alone.</aside>
+</section>

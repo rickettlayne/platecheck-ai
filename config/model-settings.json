@@ -1,0 +1,16 @@
+{
+  "classes": ["acceptable", "appearance_review"],
+  "positive_class": "acceptable",
+  "image_size": 224,
+  "normalize_mean": [0.485, 0.456, 0.406],
+  "normalize_std": [0.229, 0.224, 0.225],
+  "augment_rotation_degrees": 10,
+  "augment_brightness": 0.3,
+  "threshold_folds": 5,
+  "learning_rate": 0.001,
+  "batch_size": 16,
+  "epochs": 20,
+  "seed": 42,
+  "split_fractions": {"train": 0.6, "val": 0.2, "test": 0.2},
+  "default_threshold": null
+}

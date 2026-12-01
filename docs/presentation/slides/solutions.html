@@ -1,0 +1,13 @@
+<section id="solutions">
+<p class="eyebrow">SOLUTIONS IMPLEMENTED</p>
+<h2>How I worked around them</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:28px; flex:1;">
+<div class="card rise" style="--i:0;"><h3>More defects</h3><p class="label" style="font-size:30px;">Shot 12 new cheese-less egg bites: 5 → 31 review examples</p></div>
+<div class="card rise" style="--i:1;"><h3>A written rule</h3><p class="label" style="font-size:30px;">Owner’s 30% melt rule; relabeled 16 photos, each change logged</p></div>
+<div class="card rise" style="--i:2;"><h3>Find the egg bite</h3><p class="label" style="font-size:30px;">Automatic crop, same in training and the app; scale display left out</p></div>
+<div class="card rise" style="--i:3;"><h3>Leak-proof splits</h3><p class="label" style="font-size:30px;">Grouped by egg bite and identical image; tested in code</p></div>
+<div class="card rise" style="--i:4;"><h3>Read the scale</h3><p class="label" style="font-size:30px;">Display reader tries 4 rotations: 46 of 48 read right, 0 wrong</p></div>
+<div class="card rise" style="--i:5;"><h3>Run where it works</h3><p class="label" style="font-size:30px;">Trained on the Mac; frozen threshold and baseline; 46 automated tests</p></div>
+</div>
+<aside>For each problem I made a concrete change. I photographed twelve more defects, taking review examples from 5 to 31. The owner gave me a written melt rule, and I relabeled sixteen photos against it, logging each change in the CSV. The app finds the egg bite by its warm colour and crops to it, the same way in training and in the app, so the model never sees the scale display and nobody has to drag a slider. Splits are grouped so the same egg bite or a duplicate image can never be in training and test at the same time, and a test checks that. To read the weight without typing, I wrote a display reader that finds the blue-lit digits, tries all four rotations, and looks for the “g” unit mark under the digits. On the 48 photos with a recorded weight it read 46 correctly and got none wrong; the other two fall back to typing. Finally, I trained on the Mac where the weights could download, kept the evaluation honest with a frozen threshold and a baseline, and locked package versions.</aside>
+</section>

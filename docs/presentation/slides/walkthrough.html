@@ -1,0 +1,15 @@
+<section id="walkthrough" class="light">
+<p class="eyebrow">WALKTHROUGH</p>
+<h2>From photo to decision in four steps</h2>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<img src="/_blob/913392eb24ca65571bbcdf47a724696c" alt="App screen: the snapshot on the scale next to the egg bite the app found and cropped automatically" style="width:560px; height:620px; object-fit:contain; background:#17191C; border-radius:16px;">
+<img src="/_blob/35bfc9eaa51fa0cd441be393fbc40ebb" alt="App screen: portion check reading 64 g from the scale photo and filling it in, with the tare checkbox ticked" style="width:520px; height:600px; object-fit:contain; background:#17191C; border-radius:16px;">
+<div class="col grow" style="gap:28px;">
+<div class="pair"><h3>1 · Snap it on the scale</h3><p class="muted small">On the Mac, or scan the sidebar QR code to use your phone</p></div>
+<div class="pair"><h3>2 · Egg bite found</h3><p class="muted small">Cropped automatically, no sliders</p></div>
+<div class="pair"><h3>3 · Weight fills in</h3><p class="muted small">Read from the scale display; type it if unreadable</p></div>
+<div class="pair"><h3>4 · Check Egg Bite</h3><p class="muted small">PASS or REVIEW, with a plain-language reason</p></div>
+</div>
+</div>
+<aside>Live demo time. The app can run on a phone too: the sidebar shows a QR code of the app’s address on the restaurant Wi-Fi, made fresh each time it starts, so a cook can scan it and snap photos right at the pass. Here I upload a snapshot of an egg bite on the scale. There’s nothing to adjust: the app finds the egg bite by itself, and the right-hand preview shows exactly what the model checks. Notice the weight box: the app has already read 64 grams off the scale display in the same photo, even though the scale is sideways. I check it against the photo and click Check Egg Bite, and a big green check or red X gives the answer at a glance. Under it, the score is put in plain words, and if it falls short the app names the likely cause, missing cheese or cheese not melted enough, based on the most similar photos the owner flagged. The model itself only knows good versus needs review, so that cause is a hint, not a diagnosis. If the display can’t be read, I just type the weight. Suggested demo photos: egg_039 at 73 grams is a clean PASS; egg_038 at 77 grams looks good but is REVIEW for overweight; egg_050 at 64 grams is REVIEW for missing cheese; egg_053 at 50 grams fails both. Every check is saved to results/predictions.csv, and the Evaluation page shows the test metrics.</aside>
+</section>

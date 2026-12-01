@@ -1,0 +1,307 @@
+{
+  "folds": 5,
+  "photos": 53,
+  "class_counts": {
+    "acceptable": 22,
+    "appearance_review": 31
+  },
+  "roc_auc_acceptable": 0.9061583577712611,
+  "at_threshold_0_5": {
+    "confusion_matrix": {
+      "labels": [
+        "acceptable",
+        "appearance_review"
+      ],
+      "rows_true_cols_predicted": [
+        [
+          16,
+          6
+        ],
+        [
+          4,
+          27
+        ]
+      ]
+    },
+    "recall": {
+      "acceptable": 0.7272727272727273,
+      "appearance_review": 0.8709677419354839
+    }
+  },
+  "out_of_fold": [
+    {
+      "filename": "egg_001.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.2936
+    },
+    {
+      "filename": "egg_002.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.2445
+    },
+    {
+      "filename": "egg_003.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.3522
+    },
+    {
+      "filename": "egg_004.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.4548
+    },
+    {
+      "filename": "egg_005.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.8211
+    },
+    {
+      "filename": "egg_006.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0843
+    },
+    {
+      "filename": "egg_007.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.7056
+    },
+    {
+      "filename": "egg_008.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.5306
+    },
+    {
+      "filename": "egg_009.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.9448
+    },
+    {
+      "filename": "egg_010.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.4216
+    },
+    {
+      "filename": "egg_011.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.8002
+    },
+    {
+      "filename": "egg_012.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.6211
+    },
+    {
+      "filename": "egg_013.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.6679
+    },
+    {
+      "filename": "egg_014.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0809
+    },
+    {
+      "filename": "egg_015.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.2429
+    },
+    {
+      "filename": "egg_016.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.7378
+    },
+    {
+      "filename": "egg_017.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.5166
+    },
+    {
+      "filename": "egg_018.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.9692
+    },
+    {
+      "filename": "egg_019.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.7799
+    },
+    {
+      "filename": "egg_020.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.226
+    },
+    {
+      "filename": "egg_021.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.9283
+    },
+    {
+      "filename": "egg_022.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.2567
+    },
+    {
+      "filename": "egg_023.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.233
+    },
+    {
+      "filename": "egg_024.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.3472
+    },
+    {
+      "filename": "egg_025.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.3392
+    },
+    {
+      "filename": "egg_026.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0866
+    },
+    {
+      "filename": "egg_027.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.3344
+    },
+    {
+      "filename": "egg_028.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.6401
+    },
+    {
+      "filename": "egg_029.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.2765
+    },
+    {
+      "filename": "egg_030.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.5067
+    },
+    {
+      "filename": "egg_031.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.2275
+    },
+    {
+      "filename": "egg_032.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.5354
+    },
+    {
+      "filename": "egg_033.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.2577
+    },
+    {
+      "filename": "egg_034.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.6536
+    },
+    {
+      "filename": "egg_035.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1558
+    },
+    {
+      "filename": "egg_036.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.2726
+    },
+    {
+      "filename": "egg_037.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.9619
+    },
+    {
+      "filename": "egg_038.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.8812
+    },
+    {
+      "filename": "egg_039.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.957
+    },
+    {
+      "filename": "egg_040.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.3378
+    },
+    {
+      "filename": "egg_041.jpg",
+      "label": "acceptable",
+      "acceptable_score": 0.6401
+    },
+    {
+      "filename": "egg_042.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0674
+    },
+    {
+      "filename": "egg_043.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0616
+    },
+    {
+      "filename": "egg_044.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1552
+    },
+    {
+      "filename": "egg_045.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1088
+    },
+    {
+      "filename": "egg_046.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1239
+    },
+    {
+      "filename": "egg_047.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1873
+    },
+    {
+      "filename": "egg_048.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1064
+    },
+    {
+      "filename": "egg_049.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.065
+    },
+    {
+      "filename": "egg_050.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0385
+    },
+    {
+      "filename": "egg_051.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.1675
+    },
+    {
+      "filename": "egg_052.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0479
+    },
+    {
+      "filename": "egg_053.jpg",
+      "label": "appearance_review",
+      "acceptable_score": 0.0896
+    }
+  ],
+  "pretrained_weights": "IMAGENET1K_V1",
+  "note": "Supplementary estimate; the held-out test split remains the reported result.",
+  "at_model_threshold": {
+    "threshold": 0.3,
+    "acceptable_passed": 19,
+    "acceptable_total": 22,
+    "review_caught": 23,
+    "review_total": 31
+  }
+}

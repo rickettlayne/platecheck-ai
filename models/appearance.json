@@ -1,0 +1,57 @@
+{
+  "model_version": "resnet18-head-20261201-031554-d1d65828",
+  "created": "2026-12-01T03:15:54+00:00",
+  "architecture": "resnet18, frozen features, linear 2-class head",
+  "crop": "automatic (src/autocrop.py)",
+  "trained_on": "train + val",
+  "pretrained_weights": "IMAGENET1K_V1",
+  "classes": [
+    "acceptable",
+    "appearance_review"
+  ],
+  "positive_class": "acceptable",
+  "threshold": 0.38186901807785034,
+  "threshold_source": "5-fold grouped cross-validation on train + val (balanced accuracy)",
+  "preprocessing": {
+    "image_size": 224,
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "epochs": 20,
+    "seed": 42,
+    "augment_rotation_degrees": 10,
+    "augment_brightness": 0.3
+  },
+  "split_counts": {
+    "train": {
+      "acceptable": 13,
+      "appearance_review": 19
+    },
+    "val": {
+      "acceptable": 5,
+      "appearance_review": 6
+    },
+    "test": {
+      "acceptable": 4,
+      "appearance_review": 6
+    }
+  },
+  "data_manifest_sha256": "d1d65828fb93525815454f6f309ff9cf4efb289f4286e3e2051e6c7461be4281",
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  }
+}

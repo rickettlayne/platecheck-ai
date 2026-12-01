@@ -1,0 +1,19 @@
+<section id="solution">
+<p class="eyebrow">THE SOLUTION</p>
+<h2>Two independent checks, one clear answer</h2>
+<div class="flow" style="margin-top:40px;">
+<div class="step rise" style="--i:0;"><p class="k">1 · PHOTO</p><p class="v">Snap the egg bite on the scale; the app finds and crops it</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:1;"><p class="k">2 · APPEARANCE</p><p class="v">ResNet-18 scores “acceptable” vs “needs review”</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:2;"><p class="k">3 · WEIGHT</p><p class="v">Read from the scale in the same photo (or typed), checked against 55–75 g</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step rise" style="--i:3;"><p class="k">4 · DECISION</p><p class="v">PASS, REVIEW with reasons, or NOT READY</p></div>
+</div>
+<div class="row" style="margin-top:32px;">
+<p class="tag ok">PASS = appearance ≥ threshold AND 55–75 g</p>
+<p class="tag rev">REVIEW = either check fails, or weight skipped</p>
+</div>
+<p class="muted small">Missing model or settings gives NOT READY, never a guessed PASS. Photos can’t show doneness, taste or safety, so the app never claims them.</p>
+<aside>The idea is simple. Take one photo of the egg bite sitting on the scale. From that single snapshot the app does two things: it finds the egg bite and a deep learning model judges its appearance, and a display reader reads the grams off the scale, so nobody has to type the weight. If the scale can’t be read, the user types it. The weight itself is a plain range check, not something to learn. PASS only happens when both agree. Anything else is REVIEW with the reasons spelled out, and if the model or the standards are missing the app says NOT READY instead of guessing.</aside>
+</section>

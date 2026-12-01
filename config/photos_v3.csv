@@ -1,0 +1,54 @@
+filename,sha256,sample_id,batch_id,appearance_label,measured_food_g,split,notes
+egg_001.jpg,d321741317d9152825cf6a3d8f6ad080b5fb7c1b0e45022538d86eb322810796,sample_01,,appearance_review,60,,cheese not melted; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_002.jpg,346c8001dc640886574a0dd2f352a3a3db2fbcb00a13312800a9f685224e588d,sample_02,,appearance_review,51,,"missing cheese, under weight"
+egg_003.jpg,add1047d20f52580bb6d82d16c7b956d16388ca3e5dfd50ac3c7d5d9de5ef49f,sample_03,,acceptable,59,,half melted cheese
+egg_004.jpg,16ee753bc6a274a0b563cc5376979e560acc0ae92dd3e2244cf8d166cf16e0d3,sample_04,,appearance_review,60,,cheese not melted
+egg_005.jpg,7c2cab5f425bb41e56d3c751547278ba8857804a4a330dd3197e8ac035a90d8d,sample_05,,acceptable,68,,little over weight but under threshold
+egg_006.jpg,45d43d43ffadc20a728e0d67922149de94c73e53c68ee5fd683310734451b4da,sample_06,,appearance_review,68,,cheese not melted; little over weight but under threshold
+egg_007.jpg,90604c67e851796448d31efdb8709be290eda4aa33a5d9349980454062e8744e,sample_07,,appearance_review,73,,"not enough cheese, over weight"
+egg_008.jpg,383e661df009c66a10fd3e27efe7448650a14eec16492cb8342b59db7034f752,sample_08,,acceptable,59,,
+egg_009.jpg,bde0f72141f23ca066d1da1369dfb19a66efc4f2fa27495f20d15ba807be36f0,sample_09,,acceptable,72,,
+egg_010.jpg,b619bd9fc2b565005b9ca0cb52f6ba928dd11afa26679bf3d68f64f43d7c0aec,sample_10,,appearance_review,61,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_011.jpg,504ca5d8cdd01c6b288db060a13ef2e8cfa5b9789a8118a3eea99237df544804,sample_11,,acceptable,71,,perfect
+egg_012.jpg,3e26ef7095af4a3d7337668d8244003b8643b84ba73c05196f3c58d5cefa88a9,sample_12,,appearance_review,,,missing weight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_013.jpg,ab94859bacf1e1d457fae705d7608318fbe2b61baa090b374c15767e5f4a7bc1,sample_13,,acceptable,82,,overweight
+egg_014.jpg,42b35ae6eeba0af666cf36ebbd68ea9e3f91948be611905dfb895089d7824a64,sample_14,,appearance_review,72,,overweight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_015.jpg,03190a0ef5501c809543d426de7e98c9aad8a7d930d6a9883db5a36fab2bb8ea,sample_15,,acceptable,76,,overweight
+egg_016.jpg,52bb32886a6856218e8227274bbd2e937e1a7f2ac37eded1da86f1c743971e49,sample_16,,acceptable,68,,perfect
+egg_017.jpg,fc0d76ec6bca570dc4c2cd43b8754493726dc1bc7d9759a907cf07d51a661c1c,sample_17,,acceptable,65,,perfect
+egg_018.jpg,90bf424f25a4cca711b0dc013b5c823634057a916d7786d71cff0083a7891281,sample_18,,acceptable,73,,
+egg_019.jpg,d217601cbc4fa368c472249d031363096ace4da634c65503721dfb7c2ea429a7,sample_19,,acceptable,76,,unmelted cheese; relabeled appearance_review->acceptable 2026-12-01 under 30% melt rule
+egg_020.jpg,8a017534a60b7dffc162477462a47ae1929255c1b28c313b4b3099cf288115f0,sample_20,,appearance_review,,,missing weight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_021.jpg,1c88da1fe748c47e91cb5c7d5ec0cdfda3ec5dd5cd59d521ba57620310bb31b3,sample_21,,acceptable,80,,perfect
+egg_022.jpg,d4e277d16361d98aa902feeac81202a9d0c6e7ba620c91da9c2a171f0c7e882d,sample_22,,acceptable,68,,
+egg_023.jpg,f329e4d5beebd6f29a2eb5fd0df6ebeb8169ac2964eaa0fa9962dc7e203da63a,sample_23,,appearance_review,66,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_024.jpg,79a46c86b2f10ed11b3afcb34d1c6e134659547fb4a71ee43622b5848fd4ce3e,sample_24,,appearance_review,60,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_025.jpg,bf602e462f3dc16dc90b1ab8439d5ce9cab187a4ec907fb0e7c5d0bd39c03748,sample_25,,appearance_review,73,,overweight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_026.jpg,cde9ff771d26a3afe0afa55493165f4dd089dc4f580006f68dcbdaf1f71529aa,sample_26,,appearance_review,66,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_027.jpg,ebcc3992071619aeab1299d541f88ebd798193e55d5cbc67dd1406aa184d0633,sample_27,,acceptable,67,,
+egg_028.jpg,1a590bddadd19cf7ad2eb68840932cc75ba063566c9e0428e9841c4da8ab26b1,sample_28,,acceptable,72,,overweight
+egg_029.jpg,9a31f12e6622b0b6a544035101defbcf8aa7683485768061c4edec7dd18fb68f,sample_29,,acceptable,65,,
+egg_030.jpg,5af0197609c05cb86d080d54d42ca9891fde1887523601275a517f36cfb3beb9,sample_30,,appearance_review,62,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_031.jpg,e1868ae2dfe761796e1730abd42bc2e2d47e86a01f9fb99bc1a2d3d9af9fdb8a,sample_31,,appearance_review,,,missing weight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_032.jpg,8e9ed976bfabdef9ba26ae1aa7dc17dacfed9e1a64517a98cc2bcec0114badec,sample_32,,appearance_review,68,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_033.jpg,18fc13609375abd3a8585de614cb0ce38c57bb37f0750ee599bee0f9b7fcd55a,sample_33,,appearance_review,68,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_034.jpg,69a6b4831e206d09e3accf0c990e0ce8313d4808b7f6e1b1c2ce6c26de14eeab,sample_34,,acceptable,,,missing weight
+egg_035.jpg,23b366c175302a49b30501a8785fada905f4ace36b7e16218cfc37c4e7717a17,sample_35,,appearance_review,62,,relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_036.jpg,856bd071f6ba56291e9840bd1563172fd40574e2055ec7069be44e07228871b7,sample_36,,appearance_review,,,missing weight; relabeled acceptable->appearance_review 2026-12-01 under 30% melt rule
+egg_037.jpg,1c42cf7362eaf247cdf3a403efcf97ca803d0ea359a4b404c4df454b247dedea,sample_37,,acceptable,77,,overweight
+egg_038.jpg,54fc9034e10abcabad183920506bc1fe9e60bee21f5690aaaf133d04fbc807cb,sample_38,,acceptable,77,,overweight
+egg_039.jpg,68b16161936b989ca292d5e84a950b338e5d3e6b8790daa6584290210137a477,sample_39,,acceptable,73,,overweight
+egg_040.jpg,af2c3e6e1b6788ef1995eed8a8672b29fd4545fa561bf14d59f5d9623e514bdf,sample_40,,acceptable,79,,overweight
+egg_041.jpg,6d733618384bf58208fe91e063c5894b6966abd781103883c85821476b0e9f8b,sample_40,,acceptable,75,,overweight
+egg_042.jpg,6fb121b15818ec03240e4ebf6f84cb5e3cf8ca938ea930e81e7e9875ccbb5278,sample_42,,appearance_review,47,,no cheese on top; under weight
+egg_043.jpg,b9e3753cfb4cb13f87e79c021d4acc59f2c600d3bd5c6893a051e59ab69c1f05,sample_43,,appearance_review,55,,no cheese on top
+egg_044.jpg,ae5c37d87656a9215f13f48089c6cdc2b360420117b622aeb3787e0eab052227,sample_44,,appearance_review,48,,no cheese on top; under weight
+egg_045.jpg,07e8db79a86ca31ec40df8c60265c27a873e23d4a4e0b5d7df67103dd91a345b,sample_45,,appearance_review,43,,no cheese on top; under weight
+egg_046.jpg,5119ede5a18e3fb8af30595ab6572e4ff5503bc8f36cb50952f600bec9240a20,sample_46,,appearance_review,49,,no cheese on top; under weight
+egg_047.jpg,3e90747f10f0b7d6bd1cffc381fb4c1de3e073a0392956545de195723847da08,sample_47,,appearance_review,57,,no cheese on top
+egg_048.jpg,96bbd7df28e86be818a4be2fb519d7ce1fd64a4838a8390f5253b81ade1c559a,sample_48,,appearance_review,51,,no cheese on top; under weight
+egg_049.jpg,ec01ef26d00e8267660bc3dbfda4bf2e479b20d00eca4c3f59bbcb2e57faf8a9,sample_49,,appearance_review,54,,no cheese on top; under weight
+egg_050.jpg,b02abda9d92e1561437eeb47287f542023c161d4c78239c199690365faa72e1b,sample_50,,appearance_review,64,,no cheese on top
+egg_051.jpg,20b4b044b8338d0a460407a89047fa61cd4cdf7a8caec4f19acb4343718c8bd8,sample_51,,appearance_review,55,,no cheese on top
+egg_052.jpg,09c6f029b7c34799f5482206772dd682261e259bf63bffedc52646ad51e975f3,sample_52,,appearance_review,44,,no cheese on top; under weight
+egg_053.jpg,cf4887e28cb8114ce5807e134c7b410e644c045e37ac3ede851c2c02ca458f7e,sample_53,,appearance_review,50,,no cheese on top; under weight
