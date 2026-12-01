@@ -7,7 +7,7 @@ This portable design reference is adapted from the November 9 specification and 
 
 ## 1. Project Overview & Context
 
-**First trained model — December 1, 2026:** see `docs/RESULTS.md`. Held-out test
+**First trained model — December 1, 2026 (superseded by the second model below):** Held-out test
 accuracy 70% on 10 photos (majority baseline 60%); review recall 1.00, acceptable
 recall 0.25 at the validation-chosen threshold 0.739; 5-fold cross-validation AUC 0.84.
 Trained with Python 3.13.7 (3.11 is not installed on the owner's Mac);
@@ -34,6 +34,13 @@ stays as the fallback; readings are always treated as grams (owner request after
 record `weight_source` (scale photo, typed, skipped). On the 48 photos with a recorded
 weight: 46 correct, 0 wrong, 2 unread (after fixing egg_038, where a cool shadow was
 mistaken for the display).
+
+**Automatic crop and second model — December 1, 2026 (owner testing):** Manual crop
+sliders defeated the purpose of a quick snapshot, and the first model (trained on tight
+crops) scored whole photos low. `src/autocrop.py` now finds the egg bite and every path
+crops through `model_crop()`. Retrained on train + val with a 5-fold CV threshold (0.382)
+and ±30% brightness: test accuracy 80% (4/4 good pass, 4/6 defects caught), CV AUC 0.91.
+See `docs/RESULTS.md`.
 
 **UI update — December 1, 2026 (owner testing):** Tare box checked by default; large
 check / X / ! badge for PASS / REVIEW / NOT READY; sidebar shows "Check an egg bite" and

@@ -21,8 +21,9 @@ environment is already created, so only the final command is needed to restart i
 
 Upload a JPEG/PNG (or take a camera photo) with the egg bite on the scale. The app
 reads the scale display in that same photo and fills in the weight. Check the
-number against the photo, confirm the square crop around one egg bite, and select
-**Check Egg Bite**. The "I zeroed the scale" box starts checked; untick it if the dish
+number against the photo and select **Check Egg Bite**. The app finds the egg bite
+in the snapshot and crops to it automatically (`src/autocrop.py`); a collapsed
+"Adjust the crop" panel is there only if it can't find one. The "I zeroed the scale" box starts checked; untick it if the dish
 wasn't tared. The result shows a large green check (PASS), red X (REVIEW) or grey
 ! (NOT READY). Without a trained model the
 overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
@@ -90,9 +91,8 @@ cd ~/Desktop/"DL - Project"/platecheck-ai
 The browser opens http://localhost:8501 (open it yourself if not). No internet is
 needed once the model is trained. Press Control+C in Terminal to stop.
 
-Demo flow: upload a photo from `data/raw/egg_bites/`, drag **Crop size** down to
-about 0.3 and center the egg bite, enter the measured grams, tick the tare box,
-then **Check Egg Bite**. The **Evaluation** page (left sidebar) shows the test
+Demo flow: upload a photo from `data/raw/egg_bites/` (or take one), check the
+weight it read, then **Check Egg Bite**. Nothing else to set. The **Evaluation** page (left sidebar) shows the test
 metrics and saved checks.
 
 Honest demo photos come from the held-out test set (the model never trained on them):
@@ -102,7 +102,7 @@ Honest demo photos come from the held-out test set (the model never trained on t
 | egg_039.jpg | acceptable | 73 | Appearance passes, but REVIEW for overweight: two independent checks |
 | egg_050.jpg | review (no cheese) | 64 | Weight is fine, appearance sends it to REVIEW |
 | egg_053.jpg | review (no cheese) | 50 | Both checks fail: no cheese and underweight |
-| egg_013.jpg | acceptable | 82 | A known miss: the model is cautious and flags a good one |
+| egg_025.jpg | review (unmelted cheese) | 73 | A known miss on appearance (passes it), still REVIEW for overweight |
 
 For a clean **PASS**, weigh a fresh egg bite (55–70 g, cheese at least ~30% melted)
 and photograph it live.
@@ -125,7 +125,8 @@ Put the original photos in `data/raw/egg_bites/` and the labeled manifest in
 `data/metadata/photos.csv` (columns: `filename`, `sha256`, `sample_id`, `batch_id`,
 `appearance_label`, `measured_food_g`, `split`, `notes`; extra columns are kept).
 Labels must be `acceptable` or `appearance_review`; blank labels are left out, never guessed.
-Optional crops go in `data/metadata/crops.json` (image sha256 → normalized box).
+The egg bite is cropped automatically for training, evaluation and the app. To
+override, pass `--crops` with a JSON file (image sha256 → normalized box).
 These folders are git-ignored, so photos never reach GitHub.
 
 To import the owner's photos (folders or .zip files) using the reviewed manifest
@@ -137,7 +138,7 @@ are fine) and the reviewed crops in `config/photo-crops.json`:
 ```
 
 ```bash
-.venv/bin/python -m src.train      # splits by batch, trains, picks the threshold on validation
+.venv/bin/python -m src.train      # splits by batch, trains on train+val, picks the threshold by 5-fold CV
 .venv/bin/python -m src.evaluate   # one run on the untouched test split
 .venv/bin/python -m src.crossval   # supplementary 5-fold grouped estimate for tiny datasets
 ```

@@ -1,10 +1,18 @@
-# PlateCheck AI — first evaluation (December 1, 2026)
+# PlateCheck AI — evaluation (December 1, 2026, second model)
 
-Model `resnet18-head-20261201-015523-d1d65828`: ImageNet ResNet-18 (IMAGENET1K_V1),
-frozen features, linear 2-class head; Adam lr 0.001, batch 16, 20 epochs, seed 42.
-Trained on the owner's Mac (Python 3.13.7, torch 2.8.0, torchvision 0.23.0, CPU).
-Data manifest hash `d1d65828…` (`config/photos_v3.csv`, 53 photos: 22 acceptable,
-31 appearance_review after the 30% cheese-melt relabel).
+Model `resnet18-head-20261201-031554-d1d65828`: ImageNet ResNet-18 (IMAGENET1K_V1),
+frozen features, linear 2-class head; Adam lr 0.001, batch 16, 20 epochs, seed 42,
+±10° rotation and ±30% brightness augmentation. Trained on the owner's Mac (Python
+3.13.7, torch 2.8.0, torchvision 0.23.0, CPU). Data manifest hash `d1d65828…`
+(`config/photos_v3.csv`, 53 photos: 22 acceptable, 31 appearance_review).
+
+**What changed from the first model:** the first model trained on hand-made tight crops,
+but the app showed it the whole photo unless the user dragged crop sliders, so real
+good egg bites scored low (the owner's 59 g test bite scored 0.32). Now
+`src/autocrop.py` finds the egg bite (warm, saturated blob; median overlap 0.95 with
+the reviewed crops, found in all 53 photos) and the same crop is used for training,
+evaluation and the app. The head trains on train + val, and the threshold comes from
+5-fold grouped cross-validation over those 43 photos instead of 11 validation photos.
 
 | Split | Acceptable | Review |
 |---|---|---|
@@ -12,24 +20,28 @@ Data manifest hash `d1d65828…` (`config/photos_v3.csv`, 53 photos: 22 acceptab
 | Validation | 5 | 6 |
 | Test (untouched) | 4 | 6 |
 
-Threshold on the acceptable score: **0.739**, chosen on validation (balanced accuracy)
-and frozen before testing.
+Threshold on the acceptable score: **0.382** (first model: 0.739), frozen before testing.
 
 ## Held-out test set (10 photos, 10 separate egg bites)
 
 | | Predicted acceptable | Predicted review |
 |---|---|---|
-| **True acceptable** | 1 | 3 |
-| **True review** | 0 | 6 |
+| **True acceptable** | 4 | 0 |
+| **True review** | 2 | 4 |
 
-- Accuracy **70%** vs **60%** for always predicting `appearance_review`.
-- Review: precision 0.67, recall **1.00**, F1 0.80. Acceptable: precision 1.00, recall **0.25**, F1 0.40.
-- The model is cautious: it caught every defect but sent 3 of 4 good egg bites to review.
+- Accuracy **80%** (first model 70%) vs **60%** for always predicting `appearance_review`.
+- Acceptable: precision 0.67, recall **1.00** (first model 0.25). Review: precision 1.00,
+  recall **0.67** (first model 1.00). F1 0.80 for both.
+- The two misses (egg_012, egg_025) were relabeled review under the 30% melt rule; their
+  cheese is close to the line.
+- Caveat: this is the second time these 10 test photos were scored. The change was
+  driven by the owner's own new photo and the crop mismatch, not by test results.
 
 ## Supplementary 5-fold grouped cross-validation (all 53 photos)
 
-- ROC AUC (acceptable score) **0.84**.
-- At a 0.5 cut-off: acceptable recall 0.64 (14/22), review recall 0.87 (27/31).
+- ROC AUC (acceptable score) **0.91** (first model 0.84).
+- At the model's 0.382 threshold: **16 of 22** good egg bites pass, **25 of 31** defects caught.
+- At a 0.5 cut-off: acceptable recall 0.73 (16/22), review recall 0.87 (27/31).
 - A fresh head is trained per fold; the saved model and test result are unchanged.
 
 ## Scale reading from the photo (48 photos with a recorded weight)
