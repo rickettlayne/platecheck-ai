@@ -32,14 +32,30 @@ class PhotoWeightTests(unittest.TestCase):
             self.assertIn("SKIPPED", text)
             self.assertIn("NOT READY", text)
 
-    def test_ocr_confirmation_and_new_photo_reset(self):
-        with patch("streamlit.file_uploader", return_value=photo_file()) as upload, \
-                patch("src.photo_weight.read_weight_candidates", return_value=[(7.3, "g")]):
+    def test_scale_reading_fills_weight_automatically(self):
+        with patch("streamlit.file_uploader", return_value=photo_file()), \
+                patch("src.photo_weight.read_weight_candidates", return_value=[(62.0, "g")]):
             app = AppTest.from_file(str(APP)).run()
-            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.number_input[0].value, 62.0)
+            self.assertIn("Read 62 g from the scale", app.info[0].value)
+            app.checkbox(key="tared").check()
+            app.button(key="check").click().run()
+            text = "\n".join(x.value for x in app.markdown)
+            self.assertIn("WITHIN RANGE · 62 g (read from the scale)", text)
+            # Typing over the reading is always allowed.
+            app.number_input[0].set_value(75.0).run()
+            app.button(key="check").click().run()
+            text = "\n".join(x.value for x in app.markdown)
+            self.assertIn("OVERWEIGHT · 75 g (typed)", text)
+
+    def test_unknown_unit_needs_confirmation_and_new_photo_resets(self):
+        with patch("streamlit.file_uploader", return_value=photo_file()) as upload, \
+                patch("src.photo_weight.read_weight_candidates", return_value=[(7.3, None)]):
+            app = AppTest.from_file(str(APP)).run()
             self.assertIsNone(app.number_input[0].value)
             app.selectbox(key="ocr_unit").set_value("g").run()
-            app.button[1].click().run()
+            app.button[0].click().run()
             self.assertEqual(app.number_input[0].value, 7.3)
             self.assertFalse(app.exception)
             upload.return_value = None
@@ -51,5 +67,7 @@ class PhotoWeightTests(unittest.TestCase):
         with patch("streamlit.file_uploader", return_value=photo_file()), \
                 patch("src.photo_weight.read_weight_candidates", return_value=[]):
             app = AppTest.from_file(str(APP)).run()
-            app.button[0].click().run()
-            self.assertIn("No clear weight found", app.info[0].value)
+            self.assertIn("Couldn't read the scale", app.info[0].value)
+            self.assertIsNone(app.number_input[0].value)
+            app.number_input[0].set_value(60.0).run()
+            self.assertEqual(app.number_input[0].value, 60.0)

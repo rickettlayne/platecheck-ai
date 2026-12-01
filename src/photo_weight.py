@@ -7,7 +7,7 @@ import re
 import subprocess
 
 from PIL import Image
-from src.scale_display import read_lit_display
+from src.scale_display import read_lit_display, read_scale_grams
 
 READER = Path(__file__).resolve().parents[1] / "build/read_text"
 PATTERN = re.compile(r"(?:weight\s*[:=]?\s*)?(\d+(?:[.,]\d+)?)\s*(g|grams?|kg|oz|ounces?)?", re.I)
@@ -31,10 +31,17 @@ def weight_candidates(lines: list[str]) -> list[tuple[float, str | None]]:
 
 
 def read_weight_candidates(photo: Image.Image) -> list[tuple[float, str | None]]:
-    """Run the Mac's Vision OCR locally; return candidates requiring confirmation."""
+    """Read the scale in the photo; returns [(value, unit)] for the user to check.
+
+    1. The scale-display reader, which also confirms the "g" unit mark.
+    2. The older upright-only digit reader (unit unknown, so the user picks it).
+    3. The Mac's Vision OCR for other displays (raises ValueError off a Mac).
+    """
+    grams = read_scale_grams(photo)
+    if grams is not None:
+        return [(float(grams), "g")]
     display = read_lit_display(photo)
-    if display is not None:
-        # The digit reader does not recognize unit labels; the user must choose.
+    if display is not None and len(display.replace(".", "")) >= 2:
         return [(float(display), None)]
     return weight_candidates(read_photo_text(photo))
 

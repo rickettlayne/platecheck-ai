@@ -12,7 +12,7 @@ from src.dataset import ROOT
 
 RESULTS_DIR = ROOT / "results"
 FIELDS = ["run_id", "timestamp", "image_sha256", "model_version", "settings_version",
-          "crop", "appearance_label", "appearance_score", "net_food_g", "weight_status",
+          "crop", "appearance_label", "appearance_score", "net_food_g", "weight_status", "weight_source",
           "decision", "reasons"]
 
 
