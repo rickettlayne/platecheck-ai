@@ -16,13 +16,24 @@ Trained with Python 3.13.7 (3.11 is not installed on the owner's Mac);
 **Owner appearance standard — December 1, 2026:** Cheese on top that is partially
 melted is acceptable. Missing cheese, or cheese less than about 30% melted, is
 `appearance_review`. Recorded in `config/appearance-standards.json`. Scale displays
-on this scale read in tens of grams without a meaningful decimal (4.7 means 47 g,
-confirmed by the owner). Twelve owner-supplied photos of egg bites without cheese
+on this scale read in whole grams (the owner confirmed that what looked like 4.7
+means 47 g: the lit mark under the digits is the scale's "g" unit marker, not a
+decimal point). Twelve owner-supplied photos of egg bites without cheese
 (egg_042–egg_053) were added as `appearance_review`; the combined manifest is
 `config/photos_v3.csv`. With the owner's approval, photos 001, 010, 012, 014, 020,
 023–026, 030–033, 035 and 036 were relabeled `appearance_review` (mostly unmelted
 shredded cheese) and 019 `acceptable` (melted cheese); each change is noted in the
 manifest. Result: 22 acceptable, 31 review.
+
+**Scope update — December 1, 2026 (weight from the photo):** At the owner's
+request, reading the weight from the scale in the same snapshot is now a core
+feature, not experimental. The photo is taken with the egg bite on the scale; the app
+reads the display (`src/scale_display.py`: blue-glow region, four rotations, majority
+vote over brightness masks, requires the "g" mark) and fills in the weight. Typing
+stays as the fallback, and a reading without a unit must be confirmed. Saved checks
+record `weight_source` (scale photo, typed, skipped). On the 48 photos with a recorded
+weight: 43 correct (39 automatic, 4 unit confirmation), 0 wrong, 5 unread. This
+replaces the earlier anti-goal "automatic scale-display reading".
 
 **Implementation update — December 1, 2026:** Added the appearance pipeline:
 batch-grouped splits that also join shared samples and identical images
@@ -71,7 +82,7 @@ Historical status descriptions below describe the original design baseline.
 
 **The Solution:** Build a local proof of concept that classifies an egg bite's visible appearance using deep learning, independently checks its measured food weight, and displays PASS or REVIEW with reasons. This continues my Kitchens + Kocktails special-topic concept and may support a demonstration to restaurant leadership; it is not a deployed restaurant system.
 
-**Target Audience/User:** Initially, the student developer and instructor; subsequently, restaurant staff and leadership evaluating the concept. A user uploads or captures a photo, confirms a food-focused crop, enters a tared scale reading in grams, and selects **Check Egg Bite**.
+**Target Audience/User:** Initially, the student developer and instructor; subsequently, restaurant staff and leadership evaluating the concept. A user uploads or captures a photo, confirms a food-focused crop, checks the scale reading the app fills in from the same photo (or types it), and selects **Check Egg Bite**.
 
 **Current Status:** The earlier design workspace recorded a review of 29 photographs. Those photographs and their inventory are not included in this repository. The owner plans to clean up, label, and resend the full image collection. Reconcile that new collection before training rather than assuming the earlier inventory is current. This repository currently contains setup and design documentation only; no application or trained appearance model is included. Serving standards, weight limits, physical sample/batch identities, and final labels remain pending.
 
@@ -94,7 +105,7 @@ These are historical proposed pins from the November 9 specification, not an ins
 
 **Model:** ImageNet-pretrained ResNet-18 (`IMAGENET1K_V1`), with a frozen feature extractor and a new two-class head: `acceptable` or `appearance_review`. Train the head with cross-entropy; derive scores with softmax. This follows [PyTorch's transfer-learning approach](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html). Weight checking is ordinary software logic, not a learned fusion model.
 
-**Hardware/Deployment:** Run locally on the student's Mac, initially on CPU. Use phone photographs or an available webcam, the existing digital scale, and manual weight entry. Internet is needed for initial package/model downloads; trained inference should run locally afterward.
+**Hardware/Deployment:** Run locally on the student's Mac, initially on CPU. Use phone photographs or an available webcam, the existing digital scale, read from the photo with manual entry as backup. Internet is needed for initial package/model downloads; trained inference should run locally afterward.
 
 ## 3. Core Features & MVP (Minimum Viable Product)
 
@@ -111,7 +122,7 @@ These are historical proposed pins from the November 9 specification, not an ins
 
 **Phase 2 (Enhancements):** Only after the MVP is tested and committed to Git: improve camera capture, optionally fine-tune upper model layers, expand food categories, and investigate automatic scale integration if the hardware supports it. Each model change requires validation and a fresh untouched test set if prior test results influenced development.
 
-**Out of Scope (Anti-Goals):** Continuous video inference, automatic scale-display reading, POS integration, learned multimodal fusion, supply-chain forecasting, cloud hosting, authentication, and production restaurant deployment. Do not infer hidden ingredients, recipe quantities, allergens, internal doneness, nutrition, taste, or food safety from photographs.
+**Out of Scope (Anti-Goals):** Continuous video inference, POS integration, learned multimodal fusion, supply-chain forecasting, cloud hosting, authentication, and production restaurant deployment. Do not infer hidden ingredients, recipe quantities, allergens, internal doneness, nutrition, taste, or food safety from photographs.
 
 ## 4. Data Architecture & State Management
 

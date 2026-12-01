@@ -32,6 +32,24 @@ and frozen before testing.
 - At a 0.5 cut-off: acceptable recall 0.64 (14/22), review recall 0.87 (27/31).
 - A fresh head is trained per fold; the saved model and test result are unchanged.
 
+## Scale reading from the photo (48 photos with a recorded weight)
+
+The app reads the weight from the scale display in the same photo
+(`src/scale_display.py`). Compared with the weights recorded in `config/photos_v3.csv`:
+
+| Outcome | Photos |
+|---|---|
+| Read correctly, filled in automatically ("g" mark seen) | 39 |
+| Read correctly, unit needs confirming (007, 008, 017, 029) | 4 |
+| Misread | 0 |
+| Not read, weight typed instead (004, 013, 037, 038, 052) | 5 |
+
+So 43 of 48 (90%) were read correctly and none were wrong; the user types the
+other 5. The 5 photos with no recorded weight (012, 020, 031, 034, 036) also gave no
+reading. The earlier upright-only reader got 25 right and 3 wrong on the same photos.
+These are the same photos used to build the reader, so expect somewhat lower accuracy
+on new photos; a fixed camera position would help most.
+
 ## Limitations
 
 - Ten test photos is very few: one photo changes accuracy by 10 points.

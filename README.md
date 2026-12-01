@@ -19,41 +19,46 @@ Open the local URL printed in the terminal (normally http://localhost:8501).
 Leave the terminal running; press Control+C to stop the app. On this Mac the
 environment is already created, so only the final command is needed to restart it.
 
-Upload a JPEG/PNG (or take a camera photo), confirm the square crop around one
-egg bite, enter net grams, confirm the empty dish was tared, and select
-**Check Egg Bite**. Without a trained model the overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
+Upload a JPEG/PNG (or take a camera photo) with the egg bite on the scale. The app
+reads the scale display in that same photo and fills in the weight. Check the
+number against the photo, confirm the square crop around one egg bite, confirm the
+empty dish was tared, and select **Check Egg Bite**. Without a trained model the
+overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
 **55–70 g** range in `config/weight-standards.json`. Each submitted check is saved
-to `results/predictions.csv` (uploaded photos are not copied; a camera photo is saved
-only with its check). Changing an input clears the previous result.
+to `results/predictions.csv`, including whether the weight came from the scale
+photo, was typed, or was skipped (uploaded photos are not copied; a camera photo is
+saved only with its check). Changing an input clears the previous result.
 
-### Read weight from a photo (Mac)
+### Weight from the scale photo
 
-Select **Read weight from photo**, choose a detected number, explicitly select
-the scale's unit (g, oz, or kg), then select **Confirm and use this reading**.
-Check decimals and units against the original photo. OCR reads visible text;
-it does not estimate food weight. If no clear reading is found, enter the weight
-manually or select **Skip weight**. Skipping never counts as a passing portion.
-Changing photos clears the weight and tare confirmation.
+When a photo is added, `src/scale_display.py` finds the scale's blue-lit
+seven-segment display, tries it at all four rotations (the scale is sideways in
+some photos), and reads the digits. The small lit mark under the digits is the
+scale's **g** unit marker, not a decimal point, so "6 8 g" is 68 g; the reader only
+fills in a number when it sees that mark.
 
-The reader uses Apple's local Vision framework. On another Mac with Xcode
-Command Line Tools installed, build it once from the project folder:
+- **Read with the g mark:** the weight box fills in, with a note to check it against the photo.
+- **Number found but no unit:** pick the reading, select its unit, then **Confirm and use this reading**.
+- **Nothing readable:** type the weight, or select **Skip weight**. Skipping never counts as a passing portion.
+
+Typing over a filled-in weight is always allowed, and **Read the scale again**
+retries. Changing photos clears the weight and tare confirmation.
+
+Accuracy on the 48 owner photos with a recorded weight (December 1, 2026):
+**43 read correctly** (39 filled in automatically, 4 needed the unit confirmed),
+**0 misread**, 5 not read, so the weight is typed. See
+`docs/RESULTS.md`.
+
+If the display reader finds nothing on a Mac, the app also tries Apple's local
+Vision text recognition. On another Mac with Xcode Command Line Tools installed,
+build that helper once from the project folder:
 
 ```bash
 mkdir -p build
 swiftc scripts/read_text.swift -o build/read_text
 ```
 
-The reader is already built on this Mac. Other platforms retain manual entry and
-skip support. OCR is experimental and has not been evaluated on the user's photo
-collection; small, reflective, handwritten, or segmented digits may not read well.
-
-The reader now tries a blue-lit seven-segment display reader before ordinary OCR.
-It was tested against original `egg_002.jpg` (51 g) and `egg_007.jpg` (73 g),
-including upload, detection, and confirmation in the app. It does not infer units
-or divide readings by ten. Historical CSV weights were corrected by multiplying
-the original recorded weights by ten on November 24, 2026, as directed by the owner.
-Missing weights remain missing. This is an experimental
-reader for this display style, not validated support for every scale.
+Other platforms use the display reader plus typing.
 
 The current local photo manifest is imported from the owner's `photos_v2.csv`.
 Its already-corrected gram values are preserved numerically and displayed as
