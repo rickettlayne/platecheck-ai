@@ -39,14 +39,13 @@ The app reads the weight from the scale display in the same photo
 
 | Outcome | Photos |
 |---|---|
-| Read correctly, filled in automatically ("g" mark seen) | 39 |
-| Read correctly, unit needs confirming (007, 008, 017, 029) | 4 |
+| Read correctly and filled in automatically | 46 |
 | Misread | 0 |
-| Not read, weight typed instead (004, 013, 037, 038, 052) | 5 |
+| Not read, weight typed instead (004, 013) | 2 |
 
-So 43 of 48 (90%) were read correctly and none were wrong; the user types the
-other 5. The 5 photos with no recorded weight (012, 020, 031, 034, 036) also gave no
-reading. The earlier upright-only reader got 25 right and 3 wrong on the same photos.
+So 46 of 48 (96%) were read correctly and none were wrong; the user types the
+other 2. An earlier version missed egg_038 (77 g) because a cool shadow at the photo's
+edge was bigger than the display's glow; the reader now tries the few largest glows. The earlier upright-only reader got 25 right and 3 wrong on the same photos.
 These are the same photos used to build the reader, so expect somewhat lower accuracy
 on new photos; a fixed camera position would help most.
 

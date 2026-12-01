@@ -34,7 +34,15 @@ class PrototypeTests(unittest.TestCase):
         self.assertFalse(app.exception)
         app.button(key="check").click().run()
         self.assertFalse(app.exception)
-        self.assertEqual(len(app.error), 3)
+        # Photo and weight are missing; the tare box starts checked.
+        self.assertEqual(len(app.error), 2)
+        self.assertTrue(app.checkbox(key="tared").value)
+
+    def test_verdict_badges_are_distinct(self):
+        from src.ui import verdict_badge
+        self.assertIn("#3FB37F", verdict_badge("PASS"))
+        self.assertIn("#E5534B", verdict_badge("REVIEW"))
+        self.assertIn("NOT READY", verdict_badge("NOT READY"))
 
     def test_weight_results_and_invalidation(self):
         # AppTest has no uploader interaction API; provide the upload at its boundary.

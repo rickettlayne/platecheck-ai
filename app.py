@@ -11,6 +11,7 @@ from src.decision import NOT_READY, PASS, decide
 from src.images import decode_photo
 from src.photo_weight import read_weight_candidates, to_grams
 from src.records import RESULTS_DIR, save_prediction
+from src.ui import sidebar, verdict_badge
 from src.weight_check import check_weight, load_standards
 
 MODEL_DIR = Path(os.environ.get("PLATECHECK_MODEL_DIR", Path(__file__).parent / "models"))
@@ -35,10 +36,10 @@ def load_model(directory: str):
 def read_scale(data: bytes) -> None:
     """Read the scale display in the photo and fill in the weight when it's sure.
 
-    A reading with the scale's "g" unit mark fills the weight box; a reading
-    without a unit waits for the user to confirm it; no reading asks for typing.
+    The scale weighs in grams, so any reading fills the weight box in grams; no
+    reading asks for typing.
     """
-    for key in ("candidates", "candidate", "ocr_unit", "scale_weight"):
+    for key in ("candidates", "scale_weight"):
         st.session_state.pop(key, None)
     try:
         with st.spinner("Reading the scale…"):
@@ -47,19 +48,20 @@ def read_scale(data: bytes) -> None:
     except ValueError:
         candidates = []
     st.session_state.candidates = candidates
-    if candidates and candidates[0][1] == "g":
-        st.session_state.weight = st.session_state.scale_weight = candidates[0][0]
+    if candidates:
+        value, unit = candidates[0]
+        grams = to_grams(value, unit) if unit in ("oz", "kg") else value
+        st.session_state.weight = st.session_state.scale_weight = grams
         st.session_state.ocr_message = (
-            f"Read {candidates[0][0]:g} g from the scale and filled it in. "
+            f"Read {grams:g} g from the scale and filled it in. "
             "Check it against the photo, and type over it if it's wrong.")
-    elif candidates:
-        st.session_state.ocr_message = "Found a reading on the scale. Confirm its unit below to use it."
     else:
         st.session_state.ocr_message = ("Couldn't read the scale in this photo. "
                                         "Type the weight below, or select Skip weight.")
 
 
 st.set_page_config(page_title="PlateCheck AI", page_icon="🍽️", layout="wide")
+sidebar()
 st.caption("PLATECHECK AI  /  STUDENT PROOF OF CONCEPT")
 st.title("A more consistent plate.")
 st.write("Add a photo and a measured portion weight to check your egg bite.")
@@ -88,7 +90,7 @@ with photo_column:
     image_id = hashlib.sha256(uploaded.getvalue()).hexdigest() if uploaded else None
     new_photo = st.session_state.get("image_id") != image_id
     if new_photo:
-        for key in ("weight", "candidates", "candidate", "ocr_unit", "ocr_message", "tared",
+        for key in ("weight", "candidates", "ocr_message", "tared",
                     "crop_size", "crop_x", "crop_y", "scale_weight"):
             st.session_state.pop(key, None)
         st.session_state.image_id = image_id
@@ -128,27 +130,17 @@ with check_column:
     if not skip_weight:
         if st.session_state.get("ocr_message"):
             st.info(st.session_state.ocr_message)
-        candidates = st.session_state.get("candidates", [])
-        if candidates and st.session_state.get("scale_weight") is None:
-            selected = st.selectbox("Possible reading", range(len(candidates)),
-                                    format_func=lambda i: f"{candidates[i][0]:g} {candidates[i][1] or '(unit unknown)'}",
-                                    key="candidate")
-            value, detected_unit = candidates[selected]
-            unit = st.selectbox("Confirm the scale's unit", ["g", "oz", "kg"],
-                                index=None, placeholder="Select the unit shown on the scale", key="ocr_unit")
-            if st.button("Confirm and use this reading", disabled=unit is None):
-                st.session_state.weight = to_grams(value, unit)
-                st.session_state.scale_weight = st.session_state.weight
         if st.button("Read the scale again", disabled=photo is None):
             read_scale(uploaded.getvalue())
             st.rerun()
     weight = st.number_input("Net food weight (grams)", min_value=0.0,
                              value=None, step=1.0, format="%g",
                              placeholder="Type the scale reading", key="weight", disabled=skip_weight)
-    tared = st.checkbox("I zeroed the scale with the empty dish before weighing.", key="tared", disabled=skip_weight)
+    tared = st.checkbox("I zeroed the scale with the empty dish before weighing.", value=True,
+                        key="tared", disabled=skip_weight)
     st.caption("Filled in from the scale when it can be read. Type over it if it's wrong; "
                "enter only the food's weight, excluding the dish.")
-    submitted = st.button("Check Egg Bite", key="check", type="primary", use_container_width=True)
+    submitted = st.button("Check Egg Bite", key="check", type="primary", width="stretch")
     if submitted:
         errors = []
         if photo is None:
@@ -174,9 +166,8 @@ with check_column:
                 prediction.acceptable_score if prediction else None,
                 model.threshold if model else None, status, standards["confirmed"],
                 model.metadata["positive_class"] if model else "acceptable", model_error)
-            colour = {PASS: "green", NOT_READY: "gray"}.get(decision.status, "red")
             with st.container(border=True):
-                st.markdown(f"### :{colour}[{decision.status}]")
+                st.markdown(verdict_badge(decision.status), unsafe_allow_html=True)
                 if prediction:
                     st.write(f"**Appearance:** {prediction.label.replace('_', ' ')} · "
                              f"acceptable score {prediction.acceptable_score:.2f} "

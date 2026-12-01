@@ -30,9 +30,15 @@ request, reading the weight from the scale in the same snapshot is now a core
 feature, not experimental. The photo is taken with the egg bite on the scale; the app
 reads the display (`src/scale_display.py`: blue-glow region, four rotations, majority
 vote over brightness masks, requires the "g" mark) and fills in the weight. Typing
-stays as the fallback, and a reading without a unit must be confirmed. Saved checks
+stays as the fallback; readings are always treated as grams (owner request after testing). Saved checks
 record `weight_source` (scale photo, typed, skipped). On the 48 photos with a recorded
-weight: 43 correct (39 automatic, 4 unit confirmation), 0 wrong, 5 unread. This
+weight: 46 correct, 0 wrong, 2 unread (after fixing egg_038, where a cool shadow was
+mistaken for the display).
+
+**UI update — December 1, 2026 (owner testing):** Tare box checked by default; large
+check / X / ! badge for PASS / REVIEW / NOT READY; sidebar shows "Check an egg bite" and
+"Model evaluation" with icons; the Evaluation page draws a themed confusion matrix in
+plain-English class names instead of a white matplotlib image. This
 replaces the earlier anti-goal "automatic scale-display reading".
 
 **Implementation update — December 1, 2026:** Added the appearance pipeline:

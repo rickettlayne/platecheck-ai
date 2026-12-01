@@ -21,8 +21,10 @@ environment is already created, so only the final command is needed to restart i
 
 Upload a JPEG/PNG (or take a camera photo) with the egg bite on the scale. The app
 reads the scale display in that same photo and fills in the weight. Check the
-number against the photo, confirm the square crop around one egg bite, confirm the
-empty dish was tared, and select **Check Egg Bite**. Without a trained model the
+number against the photo, confirm the square crop around one egg bite, and select
+**Check Egg Bite**. The "I zeroed the scale" box starts checked; untick it if the dish
+wasn't tared. The result shows a large green check (PASS), red X (REVIEW) or grey
+! (NOT READY). Without a trained model the
 overall result is **NOT READY**. The owner-confirmed target is **60 g**, with an inclusive
 **55–70 g** range in `config/weight-standards.json`. Each submitted check is saved
 to `results/predictions.csv`, including whether the weight came from the scale
@@ -35,18 +37,18 @@ When a photo is added, `src/scale_display.py` finds the scale's blue-lit
 seven-segment display, tries it at all four rotations (the scale is sideways in
 some photos), and reads the digits. The small lit mark under the digits is the
 scale's **g** unit marker, not a decimal point, so "6 8 g" is 68 g; the reader only
-fills in a number when it sees that mark.
+prefers readings where it sees that mark. The scale weighs in grams, so every reading
+is filled in as grams.
 
-- **Read with the g mark:** the weight box fills in, with a note to check it against the photo.
-- **Number found but no unit:** pick the reading, select its unit, then **Confirm and use this reading**.
+- **Read:** the weight box fills in, with a note to check it against the photo.
 - **Nothing readable:** type the weight, or select **Skip weight**. Skipping never counts as a passing portion.
 
 Typing over a filled-in weight is always allowed, and **Read the scale again**
 retries. Changing photos clears the weight and tare confirmation.
 
 Accuracy on the 48 owner photos with a recorded weight (December 1, 2026):
-**43 read correctly** (39 filled in automatically, 4 needed the unit confirmed),
-**0 misread**, 5 not read, so the weight is typed. See
+**46 read correctly and filled in automatically**, **0 misread**, 2 not read
+(004, 013), so the weight is typed. See
 `docs/RESULTS.md`.
 
 If the display reader finds nothing on a Mac, the app also tries Apple's local

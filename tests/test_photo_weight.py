@@ -8,7 +8,9 @@ os.environ.setdefault("PLATECHECK_RESULTS_DIR", tempfile.mkdtemp(prefix="platech
 # Tests expect "Model not trained" unless they point at a model on purpose.
 os.environ["PLATECHECK_MODEL_DIR"] = tempfile.mkdtemp(prefix="platecheck-no-model-")
 import unittest
+from io import BytesIO
 from unittest.mock import patch
+from PIL import Image
 from streamlit.testing.v1 import AppTest
 from test_app import APP, photo_file
 from src.photo_weight import weight_candidates, to_grams
@@ -49,15 +51,20 @@ class PhotoWeightTests(unittest.TestCase):
             text = "\n".join(x.value for x in app.markdown)
             self.assertIn("OVERWEIGHT · 75 g (typed)", text)
 
-    def test_unknown_unit_needs_confirmation_and_new_photo_resets(self):
+    def test_reading_without_unit_is_grams_and_new_photo_resets(self):
         with patch("streamlit.file_uploader", return_value=photo_file()) as upload, \
-                patch("src.photo_weight.read_weight_candidates", return_value=[(7.3, None)]):
+                patch("src.photo_weight.read_weight_candidates", return_value=[(73.0, None)]) as read:
             app = AppTest.from_file(str(APP)).run()
+            self.assertEqual(app.number_input[0].value, 73.0)
+            self.assertIn("Read 73 g", app.info[0].value)
+            # A different photo the scale can't be read in must not keep the old weight.
+            second = BytesIO()
+            Image.new("RGB", (80, 60), "gray").save(second, format="PNG")
+            upload.return_value = second
+            read.return_value = []
+            app.run()
             self.assertIsNone(app.number_input[0].value)
-            app.selectbox(key="ocr_unit").set_value("g").run()
-            app.button[0].click().run()
-            self.assertEqual(app.number_input[0].value, 7.3)
-            self.assertFalse(app.exception)
+            self.assertIn("Couldn't read the scale", app.info[0].value)
             upload.return_value = None
             app.run()
             self.assertIsNone(app.number_input[0].value)

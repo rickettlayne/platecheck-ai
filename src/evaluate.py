@@ -81,9 +81,10 @@ def plot_confusion(metrics: dict, path: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    labels = metrics["confusion_matrix"]["labels"]
+    names = {"acceptable": "Acceptable", "appearance_review": "Needs review"}
+    labels = [names.get(c, c) for c in metrics["confusion_matrix"]["labels"]]
     matrix = metrics["confusion_matrix"]["rows_true_cols_predicted"]
-    figure, axis = plt.subplots(figsize=(4.5, 4))
+    figure, axis = plt.subplots(figsize=(5.5, 4.5))
     axis.imshow(matrix, cmap="Oranges")
     for i, row in enumerate(matrix):
         for j, value in enumerate(row):
@@ -91,10 +92,10 @@ def plot_confusion(metrics: dict, path: Path) -> None:
     axis.set_xticks(range(len(labels)), labels)
     axis.set_yticks(range(len(labels)), labels)
     axis.set_xlabel("Predicted")
-    axis.set_ylabel("True")
+    axis.set_ylabel("Actual")
     axis.set_title(f"Test set (n={metrics['test_images']})")
     figure.tight_layout()
-    figure.savefig(path, dpi=150)
+    figure.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 

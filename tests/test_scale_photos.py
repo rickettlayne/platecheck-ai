@@ -30,7 +30,7 @@ class DisplayTests(unittest.TestCase):
     def test_original_scale_photos_through_app(self):
         root = Path(os.environ['PLATECHECK_TEST_PHOTOS'])
         # 002 is upright, 050 is sideways; both carry the "g" mark, so they fill in.
-        for name, expected in [('egg_002.jpg', 51.0), ('egg_050.jpg', None)]:
+        for name, expected in [('egg_002.jpg', 51.0), ('egg_038.jpg', 77.0), ('egg_050.jpg', None)]:
             with self.subTest(photo=name):
                 data = (root / name).read_bytes()
                 reading = read_weight_candidates(decode_photo(data, preview=False))

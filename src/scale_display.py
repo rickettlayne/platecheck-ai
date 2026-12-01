@@ -78,19 +78,26 @@ REGIONS = [(.2, 0, .8, .18), (0, .15, .3, .45), (.7, .15, 1, .45), (.2, .42, .8,
            (0, .55, .3, .85), (.7, .55, 1, .85), (.2, .82, .8, 1)]
 
 
-def _display_region(photo: Image.Image) -> np.ndarray | None:
-    """Crop the brightest blue glow (the scale's backlit display), or None."""
+def _display_regions(photo: Image.Image, limit: int = 4):
+    """Crops of the largest blue glows, biggest first.
+
+    The scale's backlit display is usually the biggest glow, but a cool shadow or
+    a lit button can be bigger, so a few candidates are tried.
+    """
     small = photo.copy()
     small.thumbnail((1600, 1600))
     pixels = np.asarray(small.convert("RGB")).astype(int)
     red, green, blue = pixels[..., 0], pixels[..., 1], pixels[..., 2]
     glow = (blue - red > 30) & (blue - green > 5) & (blue > 120)
     if glow.sum() < 100:
-        return None
+        return
     labels, count = ndimage.label(ndimage.binary_dilation(glow, iterations=15))
-    biggest = np.argmax(ndimage.sum(glow, labels, range(1, count + 1))) + 1
-    ys, xs = np.where(labels == biggest)
-    return pixels[max(ys.min() - 10, 0):ys.max() + 10, max(xs.min() - 10, 0):xs.max() + 10]
+    sizes = ndimage.sum(glow, labels, range(1, count + 1))
+    for index in np.argsort(sizes)[::-1][:limit]:
+        if sizes[index] < 100:
+            break
+        ys, xs = np.where(labels == index + 1)
+        yield pixels[max(ys.min() - 10, 0):ys.max() + 10, max(xs.min() - 10, 0):xs.max() + 10]
 
 
 def _lit_masks(region: np.ndarray):
@@ -143,7 +150,7 @@ def _decode_upright(mask: np.ndarray) -> str | None:
             continue
         h, w = digit.shape
         pattern = tuple(int(digit[int(y1 * h):max(int(y2 * h), int(y1 * h) + 1),
-                                  int(x1 * w):max(int(x2 * w), int(x1 * w) + 1)].mean() > .2)
+                                  int(x1 * w):max(int(x2 * w), int(x1 * w) + 1)].mean() > .3)
                         for x1, y1, x2, y2 in REGIONS)
         if pattern not in SEGMENTS:
             return None
@@ -159,15 +166,13 @@ def read_scale_grams(photo: Image.Image) -> int | None:
     decodes with the "g" below the digits casts a vote; the most common reading
     wins. Returns None rather than guess when nothing decodes.
     """
-    region = _display_region(photo)
-    if region is None:
-        return None
-    votes = []
-    for mask in _lit_masks(region):
-        for turns in (0, 1, 3, 2):
-            text = _decode_upright(np.rot90(mask, turns))
-            if text and 2 <= len(text) <= 4 and not text.startswith("0"):
-                votes.append(text)
-    if not votes:
-        return None
-    return int(Counter(votes).most_common(1)[0][0])
+    for region in _display_regions(photo):
+        votes = []
+        for mask in _lit_masks(region):
+            for turns in (0, 1, 3, 2):
+                text = _decode_upright(np.rot90(mask, turns))
+                if text and 2 <= len(text) <= 4 and not text.startswith("0"):
+                    votes.append(text)
+        if votes:
+            return int(Counter(votes).most_common(1)[0][0])
+    return None
