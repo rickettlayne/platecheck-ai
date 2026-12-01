@@ -15,6 +15,8 @@ python3.11 -m venv .venv
 .venv/bin/python -m streamlit run app.py
 ```
 
+To use a phone on the same Wi-Fi, start with `.venv/bin/python scripts/start.py` instead: it prints a QR code of the app's network address in Terminal. The sidebar also has an **Open on your phone** QR code. The address is worked out fresh at each start.
+
 Open the local URL printed in the terminal (normally http://localhost:8501).
 Leave the terminal running; press Control+C to stop the app. On this Mac the
 environment is already created, so only the final command is needed to restart it.

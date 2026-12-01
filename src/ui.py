@@ -64,6 +64,26 @@ def eyebrow(text: str) -> None:
     st.markdown(f"<div class='brand-eyebrow'>{text}</div>", unsafe_allow_html=True)
 
 
+def phone_link() -> None:
+    """Collapsed sidebar item with a QR code of this app's current network address.
+
+    Shown only when the page is open on this computer, not when already on a phone.
+    """
+    from src.phone import is_local_viewer, network_url, qr_png
+    try:
+        headers = st.context.headers
+        if not is_local_viewer(headers.get("Host"), headers.get("User-Agent")):
+            return
+        url = network_url(int(st.get_option("server.port") or 8501))
+    except (AttributeError, KeyError, RuntimeError, ValueError):
+        return
+    if not url:
+        return
+    with st.expander("Open on your phone", icon=":material/qr_code_2:"):
+        st.image(qr_png(url), width=180)
+        st.caption(f"Scan with your phone camera (same Wi-Fi).  \n{url}")
+
+
 def sidebar() -> None:
     """Brand styles, sidebar title and page links (file-name navigation is hidden)."""
     st.markdown(BRAND_CSS, unsafe_allow_html=True)
@@ -76,5 +96,6 @@ def sidebar() -> None:
             "Egg bite quality check</div>", unsafe_allow_html=True)
         st.page_link("app.py", label="Check an egg bite", icon=":material/egg:")
         st.page_link("pages/1_Evaluation.py", label="Model evaluation", icon=":material/insights:")
+        phone_link()
         st.divider()
         st.caption("Student proof of concept for Kitchens + Kocktails")
