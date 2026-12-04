@@ -6,10 +6,10 @@
 <p style="font-size:36px; font-weight:600;">ROC AUC across all 53 photos</p>
 </div>
 <div class="col grow" style="gap:28px;">
-<h2 style="font-size:56px;">The model ranks good above bad most of the time.</h2>
+<h2 style="font-size:56px;">Pick one good and one bad egg bite at random: 91% of the time, the good one scores higher.</h2>
+<p class="muted" style="font-size:28px;">ROC AUC measures how well the scores separate good from bad: 0.5 is a coin flip, 1.0 is perfect.</p>
 <p>Every photo is scored once by a model that never trained on it. At the owner’s 0.30 pass mark it passes <b>19 of 22</b> good egg bites and flags <b>23 of 31</b> defects.</p>
-<p>Up from 0.84 with the first model, mostly thanks to the automatic crop.</p>
 </div>
 </div>
-<aside>Because ten test photos are so few, I also ran five-fold cross-validation over all 53 photos, again keeping each egg bite in a single fold and training a fresh head each time. AUC is 0.91, meaning that if you pick one good and one bad egg bite at random, the model scores the good one higher about 91 percent of the time, up from 84 with the first model. At the owner’s 0.30 pass mark it passes 19 of 22 good egg bites and flags 23 of 31 defects; at the model’s own 0.38 it was 16 and 25. That is a more realistic picture than the ten test photos alone.</aside>
+<aside>Because ten test photos are so few, I also ran five-fold cross-validation over all 53 photos, keeping each egg bite in a single fold and training a fresh head each time, so every photo is scored by a model that never saw it. The AUC is 0.91. In plain words: if you pick one good and one bad egg bite at random, the model scores the good one higher about 91 percent of the time. A coin flip would be 0.5 and a perfect model 1.0. At the owner’s 0.30 pass mark it passes 19 of 22 good egg bites and flags 23 of 31 defects. That is a steadier picture than the ten test photos alone.</aside>
 </section>

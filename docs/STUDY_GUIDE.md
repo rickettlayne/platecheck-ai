@@ -121,17 +121,17 @@ The app is `app.py` (Streamlit); everything it calls lives in `src/`, and the ow
 Aim for about one minute a slide (13 slides, 12 to 14 minutes with the demo). Each slide's full script is in its speaker notes; these are the points to hit.
 
 1. **Cover.** Name, course, instructor. Two questions about an egg bite: does it look right, does it weigh right. A student proof of concept for Kitchens + Kocktails, not a deployed system.
-2. **Problem and motivation.** Portion drift costs money; presentation drift changes the product; checks are by eye under pressure. The owner's standard: 60 g target, 55 to 75 g, cheese at least about 30% melted.
-3. **The solution.** One photo, two independent checks, one answer. Appearance is learned (deep learning); weight is a rule. PASS needs both. NOT READY instead of guessing.
+2. **Problem and motivation.** Uneven portions cost money; uneven presentation changes the product; today the only check is a rushed look by eye with nothing to measure against. The owner's standard: 60 g target, 55 to 75 g, cheese at least about 30% melted.
+3. **The solution.** One photo, two tests, one answer. Test A is appearance (deep learning); Test B is weight (a rule). PASS needs both; REVIEW if either fails. NOT READY instead of guessing.
 4. **The data.** 53 real photos, 22 acceptable and 31 review. 12 no-cheese photos added because there were only 5 defects. Relabeled to the 30% rule. Grouped split 32 / 11 / 10.
-5. **Architecture.** Too few photos to train from scratch, so transfer learning. Frozen ResNet-18 gives 512 features; only a 512 → 2 linear head is trained. Threshold from cross-validation (0.38); owner set 0.30. Trains in about a minute.
+5. **Architecture.** Too few photos to train from scratch, so transfer learning. Frozen ResNet-18 gives 512 features (frozen = its learned weights are locked and never change); only a 512 → 2 linear head is trained. Threshold from cross-validation (0.38); owner set 0.30. Trains in about a minute.
 6. **Walkthrough (live demo).** Mention the phone QR code in the sidebar. Upload a photo: auto-crop, weight fills in from the scale, Check Egg Bite, big check or X, plain-language reason. Demo photos: egg_039 (73 g, PASS), egg_038 (77 g, REVIEW for weight), egg_050 (64 g, REVIEW for missing cheese), egg_053 (50 g, fails both).
-7. **Results.** 70% on 10 untouched photos vs 60% baseline. All 4 good pass (first model: 1 of 4), 3 of 6 defects caught. At the model's 0.38 it would be 80%. One photo is 10 points, so it is a signal, not proof.
-8. **Cross-validation.** AUC 0.91 over all 53 photos, up from 0.84, mostly from the auto-crop. 19 of 22 good pass, 23 of 31 defects caught at 0.30.
-9. **Challenges.** Too few defects, a fuzzy standard, the scale display leaking the answer, reading the scale ("g" looks like a decimal point), crop mismatch, tiny test set, lighting, environment.
-10. **Solutions.** More defect photos, a written rule, automatic crop, leak-proof splits, display reader (46 of 48, 0 wrong), training on the Mac with 46 tests.
+7. **Results.** 70% on 10 untouched photos vs 60% baseline. All 4 good pass, 3 of 6 defects caught. At the model's 0.38 it would be 80%. One photo is 10 points, so it is a signal, not proof.
+8. **Cross-validation.** AUC 0.91 over all 53 photos: pick one good and one bad egg bite at random, and 91% of the time the good one scores higher. 19 of 22 good pass, 23 of 31 defects caught at 0.30.
+9. **Challenges.** Too few defects (another batch had to be cooked to test with), a fuzzy standard, the scale display leaking the answer, reading the scale ("g" looks like a decimal point), crop mismatch, tiny test set, lighting, environment.
+10. **Solutions.** More defect photos, a written rule, automatic crop, leak-proof splits, display reader that turns the display 4 ways with NumPy's rot90 (46 of 48, 0 wrong), training on the Mac with 46 tests.
 11. **Future enhancements.** Hundreds more photos across shifts, batch IDs, fine-tune top layers, pick the threshold from real costs. Fixed camera over the pass, several items, more menu items, shift reports.
-12. **References.** ResNet paper, ImageNet, PyTorch tutorial, scikit-learn, Streamlit; AI coding assistants used; code on GitHub.
+12. **References.** Libraries and tools only: PyTorch, torchvision, scikit-learn, Streamlit and others; AI coding assistants used; code on GitHub.
 13. **Course reflection.** Learned: combining computer vision with other kinds of AI in one system opens up nearly unlimited opportunities. Surprised: how easy it was to build with Claude when you know where you want to go, planning an idea all the way to execution while allowing changes. Next: a RAG system for biblical content, a free website of vetted, foundational teaching material. Thank the class, take questions.
 
 ## Likely instructor questions
