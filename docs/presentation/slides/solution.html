@@ -1,19 +1,25 @@
 <section id="solution">
 <p class="eyebrow">THE SOLUTION</p>
 <h2>Two independent checks, one clear answer</h2>
-<div class="flow" style="margin-top:40px;">
+<div class="flow" style="margin-top:24px; align-items:stretch;">
 <div class="step rise" style="--i:0;"><p class="k">1 · PHOTO</p><p class="v">Snap the egg bite on the scale; the app finds and crops it</p></div>
-<x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="step rise" style="--i:1;"><p class="k">2 · APPEARANCE</p><p class="v">ResNet-18 scores “acceptable” vs “needs review”</p></div>
-<x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="step rise" style="--i:2;"><p class="k">3 · WEIGHT</p><p class="v">Read from the scale in the same photo (or typed), checked against 55–75 g</p></div>
-<x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="step rise" style="--i:3;"><p class="k">4 · DECISION</p><p class="v">PASS, REVIEW with reasons, or NOT READY</p></div>
+<x-shape kind="arrow-right" class="arrow" style="align-self:center;"></x-shape>
+<div class="step rise" style="--i:1;"><p class="k">2 · TEST A: APPEARANCE</p><p class="v">ResNet-18 scores the cheese: “acceptable” or “needs review”</p></div>
+<x-shape kind="arrow-right" class="arrow" style="align-self:center;"></x-shape>
+<div class="step rise" style="--i:2;"><p class="k">3 · TEST B: WEIGHT</p><p class="v">Read from the scale in the same photo, checked against 55–75 g</p></div>
+<x-shape kind="arrow-right" class="arrow" style="align-self:center;"></x-shape>
+<div class="step rise" style="--i:3;"><p class="k">4 · DECISION</p><p class="v">One answer: PASS or REVIEW, with the reason</p></div>
 </div>
-<div class="row" style="margin-top:32px;">
-<p class="tag ok">PASS = appearance ≥ threshold AND 55–75 g</p>
-<p class="tag rev">REVIEW = either check fails, or weight skipped</p>
+<div class="row" style="gap:40px; margin-top:16px;">
+<div class="rise" style="--i:4; flex:1; display:flex; align-items:center; gap:32px; padding:32px 40px; border-radius:20px; background:rgba(63,179,127,.18); border:2px solid #3FB37F; box-shadow:0 0 40px rgba(63,179,127,.25);">
+<p style="width:110px; height:110px; flex:none; border-radius:50%; background:#3FB37F; color:#0E0F0F; font-size:72px; font-weight:700; line-height:110px; text-align:center;">✓</p>
+<div><p style="font-family:'Playfair Display',Georgia,serif; font-size:64px; font-weight:700; color:#BFEBD5; line-height:1;">PASS</p><p style="font-size:30px; color:#EDE6D6; margin-top:10px;">Test A passes <b>and</b> Test B passes</p></div>
+</div>
+<div class="rise" style="--i:5; flex:1; display:flex; align-items:center; gap:32px; padding:32px 40px; border-radius:20px; background:rgba(229,83,75,.18); border:2px solid #E5534B; box-shadow:0 0 40px rgba(229,83,75,.25);">
+<p style="width:110px; height:110px; flex:none; border-radius:50%; background:#E5534B; color:#0E0F0F; font-size:72px; font-weight:700; line-height:110px; text-align:center;">✕</p>
+<div><p style="font-family:'Playfair Display',Georgia,serif; font-size:64px; font-weight:700; color:#F6D3C9; line-height:1;">REVIEW</p><p style="font-size:30px; color:#EDE6D6; margin-top:10px;">Test A <b>or</b> Test B fails</p></div>
+</div>
 </div>
 <p class="muted small">Missing model or settings gives NOT READY, never a guessed PASS. Photos can’t show doneness, taste or safety, so the app never claims them.</p>
-<aside>The idea is simple. Take one photo of the egg bite sitting on the scale. From that single snapshot the app does two things: it finds the egg bite and a deep learning model judges its appearance, and a display reader reads the grams off the scale, so nobody has to type the weight. If the scale can’t be read, the user types it. The weight itself is a plain range check, not something to learn. PASS only happens when both agree. Anything else is REVIEW with the reasons spelled out, and if the model or the standards are missing the app says NOT READY instead of guessing.</aside>
+<aside>The idea is simple. Take one photo of the egg bite sitting on the scale. From that single snapshot the app runs two tests. Test A is appearance: the app finds the egg bite and a deep learning model judges the cheese. Test B is weight: a display reader reads the grams off the scale, so nobody has to type it; if the scale can’t be read, the user types it. The weight is a plain range check, not something to learn. PASS needs both tests to pass. If either fails, it’s REVIEW with the reason spelled out, and if the model or the standards are missing the app says NOT READY instead of guessing.</aside>
 </section>
