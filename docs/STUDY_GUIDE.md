@@ -6,7 +6,7 @@ December 1, 2026 · Rickett Layne. Live copy: https://claude.ai/artifact/ARSW3GC
 
 PlateCheck AI checks one egg bite from one photo and answers PASS or REVIEW. It runs two checks. A deep learning model judges appearance (is the cheese there and melted enough). A rule checks weight (55 to 75 g, target 60).
 
-- **Problem:** on a busy line, portions drift (food cost) and presentation drifts (missing or unmelted cheese). Today the check is by eye.
+- **Problem:** on a busy line, portions drift (food cost) and presentation drifts (missing or unmelted cheese). Without a tool, the check is by eye.
 - **Standard from the owner:** 55 to 75 g, and cheese on top at least about 30% melted. Partly melted cheese is fine.
 - **How it works:** snap the egg bite on the scale. The app finds and crops the egg bite, scores its appearance with a ResNet-18, reads the grams off the scale display in the same photo, and combines both into PASS, REVIEW (with reasons) or NOT READY.
 - **Results:** 70% accuracy on 10 untouched test photos at the owner's 0.30 pass mark (60% baseline). All 4 good egg bites pass, 3 of 6 defects caught. Cross-validation over all 53 photos: AUC 0.91. The scale reader got 46 of 48 weights right and none wrong.
@@ -121,7 +121,7 @@ The app is `app.py` (Streamlit); everything it calls lives in `src/`, and the ow
 Aim for about one minute a slide (13 slides, 12 to 14 minutes with the demo). Each slide's full script is in its speaker notes; these are the points to hit.
 
 1. **Cover.** Name, course, instructor. Two questions about an egg bite: does it look right, does it weigh right. A student proof of concept for Kitchens + Kocktails, not a deployed system.
-2. **Problem and motivation.** Uneven portions cost money; uneven presentation changes the product; today the only check is a rushed look by eye with nothing to measure against. The owner's standard: 60 g target, 55 to 75 g, cheese at least about 30% melted.
+2. **Problem and motivation.** Uneven portions cost money; uneven presentation changes the product; without a tool, the only check is a rushed look by eye with nothing to measure against. The owner's standard: 60 g target, 55 to 75 g, cheese at least about 30% melted.
 3. **The solution.** One photo, two tests, one answer. Test A is appearance (deep learning); Test B is weight (a rule). PASS needs both; REVIEW if either fails. NOT READY instead of guessing.
 4. **The data.** 53 real photos, 22 acceptable and 31 review. 12 no-cheese photos added because there were only 5 defects. Relabeled to the 30% rule. Grouped split 32 / 11 / 10.
 5. **Architecture.** Too few photos to train from scratch, so transfer learning. Frozen ResNet-18 gives 512 features (frozen = its learned weights are locked and never change); only a 512 → 2 linear head is trained. Threshold from cross-validation (0.38); owner set 0.30. Trains in about a minute.
