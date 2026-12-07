@@ -76,11 +76,11 @@ st.caption((f"Pass mark set by the owner after testing (the model chose {meta['t
             f"Pass mark chosen by {meta['threshold_source']}. ") + f"Model: {meta['architecture']}.")
 
 st.subheader("Photos in each split")
-splits = meta["split_counts"]
+splits = meta["split_counts"]  # {split: {label: count}}
 st.dataframe(
-    [{"Class": name(label), **{part.capitalize(): counts.get(part, 0)
+    [{"Class": name(label), **{part.capitalize(): splits.get(part, {}).get(label, 0)
                                for part in ("train", "val", "test")}}
-     for label, counts in splits.items()],
+     for label in meta["classes"]],
     hide_index=True, width="content")
 
 metrics_path = RESULTS / "evaluation/metrics.json"
