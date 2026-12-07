@@ -4,6 +4,44 @@ Computer vision for consistent meals and portions. It checks an egg bite's appea
 (read from the scale in the same photo) and answers PASS or REVIEW. Course project for
 MSAIS 5305 Deep Learning and a student proof of concept for Kitchens + Kocktails.
 
+## Purpose
+
+A kitchen needs every egg bite to look and weigh the same before it goes out. Checking by
+eye is slow and inconsistent between staff. PlateCheck AI turns one phone photo of the egg
+bite on a kitchen scale into a quick PASS/REVIEW decision:
+
+- **Appearance:** a ResNet-18 model (ImageNet weights, fine-tuned) scores whether the
+  cheese topping meets the standard. Partially melted cheese is fine; missing cheese or
+  cheese less than about 30% melted goes to REVIEW.
+- **Portion:** the scale's display is read from the same photo; 55–75 g passes (target 60 g).
+
+## Team
+
+| Name | GitHub username |
+|---|---|
+| Rickett Layne | [@rickettlayne](https://github.com/rickettlayne) |
+
+## Setup requirements
+
+- Python 3.11, 3.12 or 3.13 (PyTorch 2.8 has no 3.14 build yet) and Git.
+- About 1 GB of free disk space for PyTorch; internet for the first install only.
+- The trained model (`models/appearance.pt`) is included, so no training or photos are
+  needed to run the app. The training photos are private and are not in this repository.
+- Optional on a Mac: Xcode Command Line Tools to build the Vision text helper (see below).
+
+## Project layout
+
+| Path | What it holds |
+|---|---|
+| `app.py`, `pages/` | Streamlit app and the Model evaluation page |
+| `src/` | Training, evaluation, auto-crop, scale reader and explanations |
+| `config/` | Weight and appearance standards, model settings, photo manifest |
+| `models/` | Trained model and its metadata |
+| `results/evaluation/` | Test metrics, confusion matrix, per-photo predictions |
+| `scripts/` | Photo import, phone-QR start script |
+| `tests/` | Unit tests (`python -m unittest discover -s tests`) |
+| `docs/` | Results, slide deck, study guide |
+
 ## Quick start (for reviewers)
 
 The trained model is included, so you can run the app without the training photos.
@@ -150,9 +188,8 @@ Honest demo photos come from the held-out test set (the model never trained on t
 A fresh egg bite photographed live (55–75 g, cheese at least ~30% melted) also makes a
 good PASS demo.
 
-Presenting from a different computer: clone the repo, follow the install steps
-below, and copy the trained `models/` folder (and `results/` for the Evaluation
-page) from this Mac, because trained models are not stored in GitHub.
+Presenting from a different computer: clone the repo and follow the Quick start. The
+trained model and evaluation results are included in the repository.
 
 ## Train and evaluate the appearance model
 
@@ -201,7 +238,7 @@ First results are in [docs/RESULTS.md](docs/RESULTS.md).
 
 Read [DESIGN.md](DESIGN.md) before writing code. It contains the prototype scope, proposed architecture, data plan, visual style, pending decisions, and laptop handoff updated November 18, 2026.
 
-The original design discussion remains in its existing chat. This repository carries a written design reference, not the full transcript. Photos, recipe details, trained models, and results are not included. The owner plans to resend a cleaned and labeled image collection.
+Photos and recipe details are not included in this repository; the trained model and test results are.
 
 ## Working across computers
 
